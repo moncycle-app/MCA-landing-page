@@ -143,10 +143,11 @@ export const faq: FaqEntry[] = [
 	},
 	{
 		id: 'faq-ai',
-		question: `L’application utilise-t-elle l’intelligence artificielle&nbsp;?`,
+		question: `L’intelligence artificielle est-elle utilisée&nbsp;?`,
 		answer: [
-			`<p>Non, et c’est un choix délibéré. De nombreuses applications mettent en avant des prédictions «&nbsp;intelligentes&nbsp;». Celles-ci restent des estimations statistiques, appliquées à un corps qui ne correspond pas forcément à la moyenne, et peuvent rassurer à tort, précisément les jours où une erreur a le plus de conséquences.</p>`,
-			`<p>moncycle.app enregistre, organise et affiche vos observations. Elle n’utilise aucun algorithme de prédiction, ne prend aucune décision automatisée et ne réalise aucun profilage. L’interprétation du tableau vous revient, selon les règles de la méthode suivie.</p>`,
+			`<p>Pas dans le fonctionnement de l’application, et c’est un choix délibéré. De nombreuses applications mettent en avant des prédictions «&nbsp;intelligentes&nbsp;». Celles-ci restent des estimations statistiques, appliquées à un corps qui ne correspond pas forcément à la moyenne, et peuvent rassurer à tort, précisément les jours où une erreur a le plus de conséquences. moncycle.app enregistre, organise et affiche vos observations. Elle n’utilise aucun algorithme de prédiction, ne prend aucune décision automatisée et ne réalise aucun profilage. L’interprétation du tableau vous revient, selon les règles de la méthode suivie.</p>`,
+			`<p>L’intelligence artificielle est toutefois utilisée pour le développement de l’application, pour la documentation du code et pour la traduction de l’application (seuls le français et l’anglais sont relus par des personnes).</p>`,
+			`<p>Elle n’est jamais utilisée pour la gestion ou l’analyse des données, ni pour l’administration système du service. Vos données personnelles ne sont donc jamais transmises à une intelligence artificielle.</p>`,
 		],
 	},
 ];

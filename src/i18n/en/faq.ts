@@ -143,10 +143,11 @@ export const faq: FaqEntry[] = [
 	},
 	{
 		id: 'faq-ai',
-		question: `Does the application use artificial intelligence?`,
+		question: `Is artificial intelligence used?`,
 		answer: [
-			`<p>No, and this is a deliberate choice. Many apps promote “smart” predictions. These remain statistical estimates, applied to a body that may not match the average. They can give false reassurance, precisely on the days when a mistake has the most serious consequences.</p>`,
-			`<p>moncycle.app records, organises and displays your observations. It uses no prediction algorithm, makes no automated decisions and does no profiling. The interpretation of the chart is yours, according to the rules of the method you follow.</p>`,
+			`<p>Not in the way the application works, and this is a deliberate choice. Many apps promote “smart” predictions. These remain statistical estimates, applied to a body that may not match the average. They can give false reassurance, precisely on the days when a mistake has the most serious consequences. moncycle.app records, organises and displays your observations. It uses no prediction algorithm, makes no automated decisions and does no profiling. The interpretation of the chart is yours, according to the rules of the method you follow.</p>`,
+			`<p>Artificial intelligence is, however, used to develop the application, to document the code and to translate the application (only French and English are proofread by people).</p>`,
+			`<p>It is never used for data management or analysis, nor for the system administration of the service. Your personal data is therefore never sent to an artificial intelligence.</p>`,
 		],
 	},
 ];

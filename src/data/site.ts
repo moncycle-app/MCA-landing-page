@@ -5,7 +5,7 @@ export const siteName = 'moncycle.app';
 export const publisherName = 'Tech 4 Fertility';
 
 /** Last modification of the home pages, for the sitemap */
-export const homeLastmod = '2026-10-23';
+export const homeLastmod = '2026-11-24';
 
 /** Show the donation section (#support) and the links to it; off while the HelloAsso page does not exist */
 export const donationsEnabled = false;
