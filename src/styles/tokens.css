@@ -23,6 +23,7 @@
 		--button-strong-text: #ffffff;
 		--footer-bg: #12241a;
 		--footer-text: #ffffff;
+		--footer-link: #d6e6dc;
 		--footer-muted: #b9d3c4;
 		--footer-line: #34493d;
 
@@ -80,6 +81,10 @@
 			--line: #34433a;
 			--paper: #000000;
 			--fold-on-sage: #1d2f25;
+			--footer-bg: #0d1728;     /* night blue: the page is already a dark green */
+			--footer-link: #dbe5f3;
+			--footer-muted: #b4c4dc;
+			--footer-line: #2a3a55;
 			--button-strong: #e6ede7;
 			--button-strong-hover: #ffffff;
 			--button-strong-text: #1f3328;

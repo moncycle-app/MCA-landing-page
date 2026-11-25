@@ -29,7 +29,7 @@ export const techLinks: TechLink[] = [
 		emoji: 'license',
 		href: 'https://www.gnu.org/licenses/agpl-3.0.fr.html',
 		title: 'Licence AGPL-3.0-or-later',
-		text: 'Elle s’applique au code&nbsp;; vos données restent les vôtres.',
+		text: 'Elle s’applique au code. Vos données restent les vôtres.',
 	},
 	{
 		emoji: 'status',

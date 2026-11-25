@@ -4,20 +4,16 @@ import { publisherLink } from './publisher';
 // attributes (alt, label…) are plain text.
 export const home = {
 	hero: {
-		keywords: 'Centre Billings France method · FertilityCare · Temperature',
 		title: 'Your cycle tracking notebook, simple and free',
-		tagline: 'For following the Billings and FertilityCare methods, on your phone and on your computer.',
-		about: 'moncycle.app, the women’s cycle charting notebook for natural family planning methods',
-		lead: 'Every evening, you record your observations of the day: your cervical mucus and your sensations. The application presents them as a clear chart, easy to read for you and for your teacher or instructor. It is free, has no advertising and makes no predictions.',
+		tagline: 'For following a natural family planning method, Billings or FertilityCare, on your phone and computer.',
 		primary: 'Create my account',
 		secondary: 'Try the demo',
-		small: `Web application for phones and computers, hosted in France. Developed and distributed by ${publisherLink}, a non-profit association.`,
 		coupleAlt: 'Drawing of a young couple. The man rests his hand on the woman’s shoulder. She holds her phone and turns towards him with a smile.',
 		screenshotAlt: 'Chart of a Billings cycle in moncycle.app: one row per day, with the colour stamp, the sensations and the observations entered.',
 	},
 	how: {
 		title: 'How it works',
-		lead: 'There is nothing to download from an app store. Once you have learned the method from a teacher or instructor, one entry a day is enough.',
+		lead: 'Once you have learned the method from a teacher or instructor, one entry a day is enough.',
 		steps: [
 			{ title: 'You create your account', text: 'Choose the method you follow, a pseudonym (your initials are enough) and an email address that does not reveal your name. Then click the confirmation link that you receive by email: your chart is ready.' },
 			{ title: 'Every evening, you record the day', text: 'You enter your sensations and observations, your period, and your temperature if you measure it. Then you choose the colour stamp that matches the day.' },
@@ -36,13 +32,11 @@ export const home = {
 	},
 	features: {
 		title: 'Why choose moncycle.app',
-		lead: 'The application is designed for women and couples who follow a natural family planning method. It replaces the paper notebook and never interprets your chart for you.',
+		lead: 'The application is designed for women and couples who follow a natural family planning method. It replaces the paper notebook and does not interpret your chart for you.',
 		figures: {
-			title: 'moncycle.app in figures',
 			// Fallback shown when the API cannot be reached (and in the raw HTML)
 			accounts: { label: 'accounts opened', value: '2,190' },
 			cycles: { label: 'cycles recorded', value: '18,000' },
-			observations: { label: 'observations entered', value: '372,700' },
 			dateBefore: 'Rounded figures, as of ',
 			dateLabel: '19&nbsp;October&nbsp;2026',
 			dateAfter: '.',
@@ -72,7 +66,7 @@ export const home = {
 		title: 'John and Evelyn Billings, the doctors who learned to read cervical mucus',
 		lead: 'In Melbourne, Australia, a couple of doctors, John and Evelyn Billings, profoundly changed the way the cycle is tracked. Their work moved cycle tracking away from calculating dates and towards reading the signs of the body.',
 				timeline: [
-					{ datetime: '1953', label: '1953', text: 'At the request of Father Maurice Catarinich, the neurologist John Billings began to search for a natural family planning method. The Ogino-Knaus method, based on calendar calculations, was considered too imprecise. His intuition: cervical mucus, whose appearance and texture change during the cycle, shows the approach of ovulation better than any calculation.' },
+					{ datetime: '1953', label: '1953', text: 'At the request of Father Maurice Catarinich, the neurologist John Billings began to search for a natural family planning method. The Ogino-Knaus method, based on calendar calculations, was considered too imprecise. He believed that cervical mucus, whose appearance and texture change during the cycle, shows the approach of ovulation better than any calculation.' },
 					{ datetime: '1964-12', label: 'December 1964', text: 'John Billings published his first book, <cite lang="en">The Ovulation Method</cite>. His wife Evelyn, also a doctor, had proofread the manuscript. This is how she became interested in his work.' },
 					{ datetime: '1965', label: '1965', text: 'From then on, Evelyn Billings worked with him, especially on cycles that were difficult to read. In women’s charts, she learned to recognise the patterns of dryness and mucus that come before ovulation, and also the patterns that show the infertile days.' },
 					{ datetime: '1972-02-05', label: '5 February 1972', text: '<cite lang="en">The Lancet</cite> published the study by John and Evelyn Billings. It was co-signed by H.&nbsp;G.&nbsp;Burger and by the researcher James Brown, who had come to Melbourne in 1962 to set up the endocrinology unit of the Royal Women’s Hospital. Hormone measurements confirmed what women had observed: changes in the mucus follow the changes in oestrogen and progesterone.' },
@@ -81,7 +75,7 @@ export const home = {
 					title: 'A turning point',
 					paragraphs: [
 						'This double confirmation, by observation and by hormone measurements, gave natural family planning methods a scientific basis. They no longer relied only on calculating dates. The work of John and Evelyn Billings did much to make cervical mucus a central marker. Today it is found in the symptothermal method, which combines mucus observation with temperature measurement, as well as in other fertility awareness methods.',
-						'More than seventy years after John Billings began his research, knowing how to observe one’s cervical mucus remains one of the foundations of understanding one’s cycle.',
+						'More than seventy years after John Billings began his research, knowing how to observe one’s cervical mucus is still a basis for understanding one’s cycle.',
 			],
 		},
 		reference: {
@@ -111,8 +105,8 @@ export const home = {
 	},
 	support: {
 		title: 'Free, thanks to your donations',
-		lead: 'moncycle.app has no subscription and no advertising. It depends entirely on your donations.',
-		items: ['the servers and the emails, at OVH', 'security and fixes', 'improvements, year after year'],
+		lead: 'No subscription, no advertising. moncycle.app runs only on your donations.',
+		items: ['the servers and the emails, at OVH', 'security and fixes', 'new features'],
 		payment: `Secure payment through HelloAsso, for the benefit of the association ${publisherLink}.`,
 		button: 'Donate',
 	},
@@ -148,7 +142,6 @@ export const home = {
 		how: { title: 'How it works, step by step', preview: 'From the account to the chart, in four steps' },
 		features: { title: 'All the features', preview: 'Entries, exports, devices, data' },
 		screenshots: { title: 'All the screenshots', preview: 'Ten screens of the application' },
-		about: { title: 'About moncycle.app', preview: 'The application and the association' },
 		interpretation: { title: 'The interpretation of your chart is yours', preview: 'A digital aid, like the paper notebook' },
 		install: { title: 'Install the application', preview: 'On iPhone and on Android' },
 		billings: { title: 'The story of John and Evelyn Billings', preview: 'From 1953 to the publication in The Lancet' },

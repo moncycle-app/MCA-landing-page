@@ -1,5 +1,4 @@
 ---
-import About from './About.astro';
 import CycleTable from './CycleTable.astro';
 import Features from './Features.astro';
 import Gallery from './Gallery.astro';
@@ -14,7 +13,7 @@ interface Props {
 const { lang } = Astro.props;
 const { table } = getMessages(lang);
 ---
-<!-- Interactive table; folded: steps, features, screenshots, about -->
+<!-- Interactive table; folded: steps, features, screenshots -->
 <section class="section" id="table" aria-labelledby="table-title">
 	<div class="container">
 		<h2 id="table-title">{table.title}</h2>
@@ -23,7 +22,6 @@ const { table } = getMessages(lang);
 			<HowItWorks lang={lang} />
 			<Features lang={lang} />
 			<Gallery lang={lang} />
-			<About lang={lang} />
 		</div>
 	</div>
 </section>

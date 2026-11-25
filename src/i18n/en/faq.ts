@@ -10,7 +10,7 @@ export const faq: FaqEntry[] = [
 		theme: 'app',
 		question: `What is moncycle.app?`,
 		answer: [
-			`<p>moncycle.app is a cycle charting notebook designed for natural family planning methods: the Centre Billings France method and FertilityCare, with or without temperature. You enter your observations. The application presents them as a chart and lets you export them. This free web application works on both phones and computers.</p>`,
+			`<p>moncycle.app is a cycle charting notebook designed for two natural family planning methods, the Centre Billings France method and FertilityCare, with or without temperature. You enter your observations. The application presents them as a chart and lets you export them. This free web application works on both phones and computers.</p>`,
 			`<p>It is a wellness tool. It is not a medical device, a method of contraception or a diagnostic tool.</p>`,
 		],
 	},
@@ -45,7 +45,7 @@ export const faq: FaqEntry[] = [
 		question: `How do I create an account?`,
 		answer: [
 			`<p>Go to the <a href='${urls.register}' target='_blank' rel='noopener'>sign-up page</a>. You must be at least 18&nbsp;years old. You will be asked for:</p>`,
-			`<ul> <li>a pseudonym (your initials are enough);</li> <li>an email address that does not identify you (for example, avoid firstname.lastname@…);</li> <li>a password of at least 10&nbsp;characters that you do not use for any other service;</li> <li>your year of birth and the method you follow.</li> </ul>`,
+			`<ul> <li>a pseudonym (your initials are enough)</li> <li>an email address that does not identify you (for example, avoid firstname.lastname@…)</li> <li>a password of at least 10&nbsp;characters that you do not use for any other service</li> <li>your year of birth and the method you follow</li> </ul>`,
 			`<p>You will then receive a confirmation link by email. This link is valid for 3&nbsp;days. Any account that is not confirmed is deleted after 7&nbsp;days.</p>`,
 		],
 	},
@@ -54,11 +54,11 @@ export const faq: FaqEntry[] = [
 		theme: 'data',
 		question: `Is my cycle data private? Can it be sold?`,
 		answer: [
-			`<p>Cycle data is among the most intimate information that a person can store on a phone. Before you choose an app, two questions often make things clear: who pays for it, and where is the data stored?</p>`,
+			`<p>Cycle data is among the most intimate information that a person can store on a phone. Before you choose an app, ask yourself who pays for it and where the data is stored.</p>`,
 			`<p>For moncycle.app:</p>`,
 			`<ul> <li>It is funded by donations, with no advertising and no tracking tools. Your data is never sold or passed on to anyone.</li> <li>The servers are located in France, at OVH. No data leaves the European Union, and the processing complies with the GDPR.</li> <li>No member of the association looks at your observations. Apart from the hosting provider, they are only sent to the email addresses that you have added yourself and, with your consent, used for research. The authorities can only access them with a legal order.</li> <li>Taking part in research is optional. It requires separate consent, and the shared data contains no email address, no pseudonym and no free text.</li> <li>The connection is encrypted (HTTPS), passwords are stored as hashes, two-factor authentication is available, and you receive an email alert for each new login.</li> </ul>`,
-			`<p>One point needs your attention. If you turn on email delivery of your cycles (this option is off by default), these messages travel like any other email. They are not end-to-end encrypted. You can turn this option off at any time in “Settings”. The code is open, so anyone can check these commitments.</p>`,
-			`<p>Finally, do not enter your name or any medical data (illness, treatment, diagnosis). The application is not designed to receive them.</p>`,
+			`<p>Please note: if you turn on email delivery of your cycles (this option is off by default), these messages travel like any other email. They are not end-to-end encrypted. You can turn this option off at any time in “Settings”. The code is open, so anyone can check these commitments.</p>`,
+			`<p>Do not enter your name or any medical data (illness, treatment, diagnosis). The application is not designed to receive them.</p>`,
 		],
 	},
 	{
@@ -75,7 +75,7 @@ export const faq: FaqEntry[] = [
 		theme: 'data',
 		question: `Can I share my chart with my partner, my teacher or my instructor?`,
 		answer: [
-			`<p>Yes. You can export a cycle as a PDF, CSV or NFP file and send it to the person of your choice. You can also turn on automatic email delivery in “Settings” (it is off by default) and add up to 5&nbsp;notification addresses. These addresses then receive the full export of each completed cycle. This makes regular follow-up with your teacher or instructor easier. Only add people who have agreed to this, because they will receive your cycle data. You can remove an address at any time.</p>`,
+			`<p>Yes. You can export a cycle as a PDF, CSV or NFP file and send it to the person of your choice. You can also turn on automatic email delivery in “Settings” (it is off by default) and add up to 5&nbsp;notification addresses. These addresses then receive the full export of each completed cycle. Only add people who have agreed to this, because they will receive your cycle data. You can remove an address at any time.</p>`,
 		],
 	},
 	{
@@ -91,7 +91,7 @@ export const faq: FaqEntry[] = [
 		theme: 'methods',
 		question: `What is a natural family planning method? Is it the same as the Ogino method?`,
 		answer: [
-			`<p>No. This confusion partly explains why many people distrust these methods. The Ogino method, also called the calendar or rhythm method, works out the fertile days from the length of previous cycles. Observation methods rely day by day on the signs of the current cycle: changes in cervical mucus and, for some methods, the waking temperature. Nothing is predicted. The signs are observed when they appear.</p>`,
+			`<p>No, although they are often confused. The Ogino method, also called the calendar or rhythm method, works out the fertile days from the length of previous cycles. Observation methods rely day by day on the signs of the current cycle, that is, changes in cervical mucus and, for some methods, the waking temperature. They predict nothing.</p>`,
 			`<p>moncycle.app is designed for this second type of method. To learn more, read the presentation of <a href='#methods'>natural family planning methods</a> and <a href='#billings'>the story of John and Evelyn Billings</a>.</p>`,
 		],
 	},
@@ -119,7 +119,7 @@ export const faq: FaqEntry[] = [
 		question: `Are these methods suitable for irregular cycles, after childbirth, during breastfeeding or as menopause approaches?`,
 		answer: [
 			`<p>Observation methods do not require regular cycles, because they rely on the current cycle and not on a calculation. However, these situations follow specific rules (return of fertility after childbirth, breastfeeding, changes in the years before menopause). In these cases, the guidance of a teacher or instructor is especially important.</p>`,
-			`<p>In moncycle.app, no cycle length is imposed and no prediction is added on top of your data. A long, short or unusual cycle is displayed normally.</p>`,
+			`<p>In moncycle.app, no cycle length is imposed. A long, short or unusual cycle is displayed normally.</p>`,
 		],
 	},
 	{
@@ -127,7 +127,7 @@ export const faq: FaqEntry[] = [
 		theme: 'methods',
 		question: `Can a cycle tracking app be used as a method of contraception?`,
 		answer: [
-			`<p>No. An app is not a method of contraception. It is only the notebook in which you record your observations. If you follow a natural family planning method to space pregnancies, what matters most is daily observation and the strict application of the rules of the method. These rules must be learned from a qualified teacher or instructor.</p>`,
+			`<p>No. An app is not a method of contraception. It is only the notebook in which you record your observations. If you follow a natural family planning method to space pregnancies, you must observe every day and strictly apply the rules of the method. These rules must be learned from a qualified teacher or instructor.</p>`,
 			`<p>moncycle.app never tells you whether a day is fertile or not, and it does not check your interpretation of the chart. No method is 100% effective. The application cannot guarantee that a pregnancy will be avoided, nor that it will be achieved. The decisions belong to you and your partner.</p>`,
 		],
 	},
@@ -136,9 +136,9 @@ export const faq: FaqEntry[] = [
 		theme: 'methods',
 		question: `Are cycle tracking apps reliable?`,
 		answer: [
-			`<p>It depends on what you expect from them. Most of them announce your next period or your ovulation date from the length of your previous cycles. This is the principle of the old calendar method (also called the Ogino or rhythm method), in digital form. It becomes unreliable as soon as the length of the cycles varies, which is the case for many women.</p>`,
-			`<p>Observation methods work the other way round. They rely on the signs of the current cycle, such as cervical mucus or temperature.</p>`,
-			`<p>This is why moncycle.app makes no predictions. It records your observations and displays them in the notation of the method you follow. The interpretation is yours.</p>`,
+			`<p>It depends on what you expect from them. Most of them announce your next period or your ovulation date from the length of your previous cycles. This is the principle of the old calendar method (also called the Ogino or rhythm method). It becomes unreliable as soon as the length of the cycles varies, which is the case for many women.</p>`,
+			`<p>Observation methods rely instead on the signs of the current cycle, such as cervical mucus or temperature.</p>`,
+			`<p>moncycle.app makes no predictions. It records your observations and displays them in the notation of the method you follow. The interpretation is yours.</p>`,
 		],
 	},
 	{
@@ -147,7 +147,7 @@ export const faq: FaqEntry[] = [
 		question: `What does “open source” mean?`,
 		answer: [
 			`<p>An open source application is one whose source code, the instructions that make it work, is public. Anyone can read it, run it on their own server, study how it works and suggest improvements. The terms are set by a licence.</p>`,
-			`<p>moncycle.app is published under the <a href='${urls.license}' target='_blank' rel='noopener'>AGPL-3.0-or-later licence</a>: you may use, study, modify and redistribute the code, provided that you keep the same licence and make the source code, including your changes, available to the users of the service, even when it is only accessible over a network. The code is on <a href='${urls.github}' target='_blank' rel='noopener'>GitHub</a>.</p>`,
+			`<p>moncycle.app is published under the <a href='${urls.license}' target='_blank' rel='noopener'>AGPL-3.0-or-later licence</a>. You may use, study, modify and redistribute the code, provided that you keep the same licence and make the source code, including your changes, available to the users of the service, even when it is only accessible over a network. The code is on <a href='${urls.github}' target='_blank' rel='noopener'>GitHub</a>.</p>`,
 		],
 	},
 	{
@@ -155,8 +155,8 @@ export const faq: FaqEntry[] = [
 		theme: 'open',
 		question: `What are the benefits of moncycle.app being open source?`,
 		answer: [
-			`<p>For an application that holds intimate data, being open source brings several guarantees:</p>`,
-			`<ul> <li><strong>Transparency:</strong> anyone can check what the application does with your data, and that it contains no tracking tools. Our commitments can be verified, not just read.</li> <li><strong>Independence:</strong> you can <a href='#tech'>host your own instance</a>, with Docker or YunoHost, and keep your data at home. The application does not depend on a single company.</li> <li><strong>Durability:</strong> if the association stopped its activity, the code would remain available and the application could continue to exist.</li> <li><strong>Quality:</strong> more eyes on the code means that mistakes and security flaws are found and fixed more easily, and anyone can propose improvements.</li> </ul>`,
+			`<p>For an application that holds intimate data, being open source has several advantages:</p>`,
+			`<ul> <li><strong>Transparency:</strong> anyone can check what the application does with your data, and that it contains no tracking tools.</li> <li><strong>Independence:</strong> you can <a href='#tech'>host your own instance</a>, with Docker or YunoHost, and keep your data at home. The application does not depend on a single company.</li> <li><strong>Durability:</strong> if the association stopped its activity, the code would remain available and the application could continue to exist.</li> <li><strong>Quality:</strong> more people read the code, so mistakes and security flaws are easier to find, and anyone can propose improvements.</li> </ul>`,
 		],
 	},
 	{
@@ -164,7 +164,7 @@ export const faq: FaqEntry[] = [
 		theme: 'open',
 		question: `Is artificial intelligence used?`,
 		answer: [
-			`<p>Not in the way the application works, and this is a deliberate choice. Many apps promote “smart” predictions. These remain statistical estimates, applied to a body that may not match the average. They can give false reassurance, precisely on the days when a mistake has the most serious consequences. moncycle.app records, organises and displays your observations. It uses no prediction algorithm, makes no automated decisions and does no profiling. The interpretation of the chart is yours, according to the rules of the method you follow.</p>`,
+			`<p>Not in the way the application works. Many apps promote “smart” predictions. These remain statistical estimates, applied to a body that may not match the average. They can give false reassurance. moncycle.app records, organises and displays your observations. It uses no prediction algorithm, makes no automated decisions and does no profiling. The interpretation of the chart is yours, according to the rules of the method you follow.</p>`,
 			`<p>Artificial intelligence is, however, used to develop the application, to document the code and to translate the application (only French and English are proofread by people).</p>`,
 			`<p>It is never used for data management or analysis, nor for the system administration of the service. Your personal data is therefore never sent to an artificial intelligence.</p>`,
 		],

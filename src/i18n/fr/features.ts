@@ -6,9 +6,9 @@ export const featureGroups: FeatureGroup[] = [
 		title: 'Conçue pour la régulation naturelle des naissances',
 		features: [
 			{ emoji: 'drop', title: 'La glaire cervicale et les règles', text: `Sensation, aspect, flux&nbsp;: tout ce que la méthode vous a appris à observer.` },
-			{ emoji: 'thermo', title: 'La température, si vous la mesurez', text: `Elle s’ajoute au tableau, accompagnée de sa courbe. Dans le cas contraire, elle n’apparaît pas.` },
+			{ emoji: 'thermo', title: 'La température, si vous la mesurez', text: `Elle s’ajoute au tableau, avec sa courbe.` },
 			{ emoji: 'list', title: 'Méthode du Centre Billings France et FertilityCare', text: `Compatibles, chacune avec sa notation officielle.` },
-			{ emoji: 'ban', title: 'Aucune prédiction', text: `Aucun calcul ne détermine votre fertilité&nbsp;: le tableau présente uniquement ce que vous avez saisi.` },
+			{ emoji: 'ban', title: 'Aucune prédiction', text: `Le tableau montre seulement ce que vous avez saisi.` },
 		],
 	},
 	{
@@ -25,9 +25,9 @@ export const featureGroups: FeatureGroup[] = [
 		title: 'Vos données',
 		features: [
 			{ emoji: 'pin', title: 'Hébergées en France', text: `Chez OVH. Aucune donnée ne quitte l’Union européenne.` },
-			{ emoji: 'shield', title: 'Ni publicité, ni pistage, ni revente', text: `L’application est financée par les dons, et non par vos données.` },
+			{ emoji: 'shield', title: 'Ni publicité, ni pistage, ni revente', text: `L’application est financée par les dons.` },
 			{ emoji: 'lock', title: 'Double authentification (TOTP)', text: `En option, avec une alerte par e-mail à chaque nouvelle connexion.` },
-			{ emoji: 'code', title: 'Open source', text: `Le <a href="${urls.github}" target="_blank" rel="noopener">code est public</a>&nbsp;: chacun peut en vérifier le fonctionnement.` },
+			{ emoji: 'code', title: 'Open source', text: `Le <a href="${urls.github}" target="_blank" rel="noopener">code est public</a> et chacun peut en vérifier le fonctionnement.` },
 		],
 	},
 ];

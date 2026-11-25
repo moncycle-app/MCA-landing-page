@@ -11,12 +11,7 @@
 	.mini .cycle-stamp { width: 100%; height: auto; aspect-ratio: 1; border-radius: 22%; font-size: 0.85rem; }
 	.mini em { display: block; height: 1.35rem; color: var(--marker); font-size: 0.72rem; font-style: normal; font-weight: 700; line-height: 1.35rem; }
 
-	.figures { grid-template-columns: repeat(3, auto); justify-content: start; }
-	.figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-	.figures dt { color: var(--muted); }
-	.figures dd { color: var(--accent); font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
-
 	@media (max-width: 52rem) {
-		.cycles-grid, .figures { grid-template-columns: minmax(0, 1fr); }
+		.cycles-grid { grid-template-columns: minmax(0, 1fr); }
 	}
 }

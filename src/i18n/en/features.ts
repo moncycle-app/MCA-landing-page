@@ -6,9 +6,9 @@ export const featureGroups: FeatureGroup[] = [
 		title: 'Designed for natural family planning',
 		features: [
 			{ emoji: 'drop', title: 'Cervical mucus and periods', text: `Sensation, appearance, flow: everything your method has taught you to observe.` },
-			{ emoji: 'thermo', title: 'Temperature, if you measure it', text: `It is added to the chart, together with its curve. If you do not measure it, it does not appear.` },
+			{ emoji: 'thermo', title: 'Temperature, if you measure it', text: `It is added to the chart, with its curve.` },
 			{ emoji: 'list', title: 'Centre Billings France method and FertilityCare', text: `Compatible, each with its official notation.` },
-			{ emoji: 'ban', title: 'No predictions', text: `No calculation decides your fertility. The chart shows only what you have entered.` },
+			{ emoji: 'ban', title: 'No predictions', text: `The chart shows only what you have entered.` },
 		],
 	},
 	{
@@ -25,9 +25,9 @@ export const featureGroups: FeatureGroup[] = [
 		title: 'Your data',
 		features: [
 			{ emoji: 'pin', title: 'Hosted in France', text: `At OVH. No data leaves the European Union.` },
-			{ emoji: 'shield', title: 'No advertising, no tracking, no data sales', text: `The application is funded by donations, not by your data.` },
+			{ emoji: 'shield', title: 'No advertising, no tracking, no data sales', text: `The application is funded by donations.` },
 			{ emoji: 'lock', title: 'Two-factor authentication (TOTP)', text: `Optional, with an email alert for each new login.` },
-			{ emoji: 'code', title: 'Open source', text: `The <a href="${urls.github}" target="_blank" rel="noopener">code is public</a>: anyone can check how it works.` },
+			{ emoji: 'code', title: 'Open source', text: `The <a href="${urls.github}" target="_blank" rel="noopener">code is public</a> and anyone can check how it works.` },
 		],
 	},
 ];

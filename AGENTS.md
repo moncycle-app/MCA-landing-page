@@ -51,7 +51,7 @@ src/
     og/                    preview-<lang>.jpg, the link preview card of each language (see "Link previews")
     screenshots/           capture1…10.png, the app screenshots of the gallery
   components/              Sections of the home page: Header, Hero, NewsBanner, Table, Demo, Cycles, Methods, Faq, Support,
-                           More, Footer (each takes a `lang` prop). Folded blocks: HowItWorks, Features, Gallery, About (in
+                           More, Footer (each takes a `lang` prop). Folded blocks: HowItWorks, Features, Gallery (in
                            Table), Install, Billings, Tech, Terms (in More), all built on Fold.
                            Also CycleTable + CycleRow (interactive table), Couple (drawing and rising squares),
                            DemoAccounts, Icon, IconSprite, EmailLink, LanguageSwitcher, LanguageBanner, SocialMeta

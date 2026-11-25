@@ -7,7 +7,7 @@
 
 	.footer-columns h2 { margin-bottom: 0.3rem; font-size: inherit; letter-spacing: 0; line-height: 1.55; }
 	.footer-columns ul + h2 { margin-top: 1.2rem; }
-	.footer-columns li { color: #d6e6dc; }
+	.footer-columns li { color: var(--footer-link); }
 	.footer-columns li > a { display: inline-flex; align-items: center; min-height: 2.2rem; text-decoration: none; }
 	.footer-columns li > a:hover { text-decoration: underline; }
 	.footer-contact span:first-child { display: block; padding-top: 0.3rem; }
