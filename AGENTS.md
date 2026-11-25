@@ -51,8 +51,8 @@ src/
     og/                    preview-<lang>.jpg, the link preview card of each language (see "Link previews")
     screenshots/           capture1…10.png, the app screenshots of the gallery
   components/              Sections of the home page: Header, Hero, NewsBanner, Table, Demo, Cycles, Methods, Faq, Support,
-                           More, Footer (each takes a `lang` prop). Folded blocks: HowItWorks, Features, Gallery (in
-                           Table), Donations, Install, Billings, Tech, Terms, About (in More), all built on Fold.
+                           More, Footer (each takes a `lang` prop). Folded blocks: HowItWorks, Features, Gallery, About (in
+                           Table), Install, Billings, Tech, Terms (in More), all built on Fold.
                            Also CycleTable + CycleRow (interactive table), Couple (drawing and rising squares),
                            DemoAccounts, Icon, IconSprite, EmailLink, LanguageSwitcher, LanguageBanner, SocialMeta
   data/                    Language-independent data: icons, emojis, site constants and URLs, screenshots (images), example
@@ -61,7 +61,7 @@ src/
     config.ts              THE list of languages, default/international languages, path helpers
     index.ts               Registry: getMessages(lang), getTerms(lang)
     types.ts               Shapes of the per-language content
-    <lang>/                ui.ts home.ts table.ts faq.ts features.ts methods.ts tech.ts screenshots.ts legal.ts
+    <lang>/                ui.ts home.ts table.ts faq.ts features.ts tech.ts screenshots.ts legal.ts
                            llms.ts
                            publisher.ts (Tech 4 Fertility site URL and link in that language)
                            index.ts (assembles them) and Terms.astro (text of the terms of use)
@@ -99,7 +99,7 @@ use `langs`, `otherLangs()`, `homePath()`, `legalPath()` and `alternates()`.
 - A component takes `lang` and reads `getMessages(lang)`. Markup is shared; text never lives in a component.
 - `ui.ts`: head/meta, header, footer, banners, gallery, 404, selector, structured-data texts.
   `home.ts`: the text of each section, and the title and preview of each folded block (`folds`).
-  `table.ts`: the interactive table. `faq.ts`, `features.ts`, `methods.ts`, `tech.ts`: the lists.
+  `table.ts`: the interactive table. `faq.ts`, `features.ts`, `tech.ts`: the lists.
   `screenshots.ts`: alt text and caption of each screenshot (images are in `src/data/screenshots.ts`).
   `legal.ts` + `Terms.astro`: terms of use. `llms.ts`: the llms summary.
 - The FAQ page and the `FAQPage` JSON-LD are generated from the same `faq.ts`, so they cannot drift.

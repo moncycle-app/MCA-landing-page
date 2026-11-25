@@ -12,7 +12,7 @@ const { hero, features, folds } = getMessages(Astro.props.lang).home;
 const { figures } = features;
 const list = ['accounts', 'cycles', 'observations'] as const;
 ---
-<Fold id="about" tone="blue" emoji={emojis.notebook} {...folds.about}>
+<Fold id="about" tone="red" emoji={emojis.notebook} {...folds.about}>
 	<h4 class="fold-title">{hero.about}</h4>
 	<p class="lead" set:html={hero.lead} />
 	<p set:html={hero.small} />

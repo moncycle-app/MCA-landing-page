@@ -8,7 +8,7 @@ interface Props {
 	lang: Lang;
 }
 
-const { home, methods: list } = getMessages(Astro.props.lang);
+const { home } = getMessages(Astro.props.lang);
 const { methods, folds } = home;
 ---
 <!-- Methods -->
@@ -18,28 +18,9 @@ const { methods, folds } = home;
 		<ul class="methods-summary">
 			{methods.summary.map(({ name, badge }) => <li><b>{name}</b> <span>{badge}</span></li>)}
 		</ul>
-		<p>{methods.note}</p>
 		<div class="folds">
-			<Fold tone="green" emoji={emojis.methods} {...folds.methods}>
-				<h4 class="fold-title">{methods.about}</h4>
-				<blockquote class="quote" cite={methods.quoteUrl}>
-					<p set:html={methods.quote} />
-					<footer set:html={methods.quoteSource} />
-				</blockquote>
-				<p set:html={methods.intro} />
-				<ul class="methods-table">
-					{list.map(({ name, compatibility, badge, text }) => (
-						<li>
-							<h4>{name}</h4>
-							<span class={`methods-${compatibility}`}>{badge}</span>
-							<p set:html={text} />
-						</li>
-					))}
-				</ul>
-				<div class="inset">
-					<h4>{methods.interpretation.title}</h4>
-					<p set:html={methods.interpretation.text} />
-				</div>
+			<Fold id="interpretation" tone="red" emoji={emojis.interpretation} {...folds.interpretation}>
+				<p set:html={methods.interpretation} />
 			</Fold>
 		</div>
 	</div>

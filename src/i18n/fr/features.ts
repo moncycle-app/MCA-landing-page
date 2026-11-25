@@ -7,7 +7,7 @@ export const featureGroups: FeatureGroup[] = [
 		features: [
 			{ emoji: 'drop', title: 'La glaire cervicale et les règles', text: `Sensation, aspect, flux&nbsp;: tout ce que la méthode vous a appris à observer.` },
 			{ emoji: 'thermo', title: 'La température, si vous la mesurez', text: `Elle s’ajoute au tableau, accompagnée de sa courbe. Dans le cas contraire, elle n’apparaît pas.` },
-			{ emoji: 'list', title: 'Billings (CBF) et FertilityCare', text: `Compatibles, chacune avec sa notation officielle.` },
+			{ emoji: 'list', title: 'Méthode du Centre Billings France et FertilityCare', text: `Compatibles, chacune avec sa notation officielle.` },
 			{ emoji: 'ban', title: 'Aucune prédiction', text: `Aucun calcul ne détermine votre fertilité&nbsp;: le tableau présente uniquement ce que vous avez saisi.` },
 		],
 	},

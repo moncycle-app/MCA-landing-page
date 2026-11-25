@@ -5,7 +5,7 @@ import { publisherLink } from './publisher';
 // strings used as attributes (alt, label…) are plain text.
 export const ui = {
 	meta: {
-		title: 'moncycle.app · carnet de suivi de cycle gratuit pour les méthodes Billings (CBF) et FertilityCare',
+		title: 'moncycle.app · carnet de suivi de cycle gratuit pour la méthode du Centre Billings France et FertilityCare',
 		description: 'moncycle.app est une application web gratuite qui permet de noter chaque jour vos observations de glaire cervicale et de température, et de tenir votre tableau selon la méthode Billings ou FertilityCare. Sans publicité, sans prédiction, hébergée en France.',
 		socialTitle: 'Carnet de suivi de cycles, simple et libre · moncycle.app',
 		socialDescription: 'Notez votre glaire cervicale et votre température, retrouvez votre tableau Billings ou FertilityCare partout. Gratuit, sans publicité ni prédiction.',
@@ -21,7 +21,7 @@ export const ui = {
 		features: [
 			'Suivi de la glaire cervicale et des règles',
 			'Suivi de la température basale (facultatif)',
-			'Notation Billings (CBF) et FertilityCare',
+			'Notation de la méthode du Centre Billings France et FertilityCare',
 			'Export PDF, CSV et NFP',
 			'Envoi des cycles terminés par e-mail (option)',
 			'Synchronisation entre appareils',
@@ -84,7 +84,7 @@ export const ui = {
 	},
 	// Block of this language on the selector page shown at "/"
 	selector: {
-		title: 'moncycle.app · carnet de suivi de cycle pour les méthodes Billings (CBF) et FertilityCare',
+		title: 'moncycle.app · carnet de suivi de cycle pour la méthode du Centre Billings France et FertilityCare',
 		description: 'moncycle.app est un carnet de suivi de cycle gratuit pour les méthodes de régulation naturelle des naissances (Billings, FertilityCare). Choisissez votre langue.',
 		text: 'Carnet de suivi de cycle gratuit pour les méthodes de régulation naturelle des naissances (Billings, FertilityCare).',
 		cta: 'Continuer en français',

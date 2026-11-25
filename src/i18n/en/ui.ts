@@ -5,7 +5,7 @@ import { publisherLink } from './publisher';
 // strings used as attributes (alt, label…) are plain text.
 export const ui = {
 	meta: {
-		title: 'moncycle.app · free cycle charting notebook for the Billings (CBF) and FertilityCare methods',
+		title: 'moncycle.app · free cycle charting notebook for the Centre Billings France method and FertilityCare',
 		description: 'moncycle.app is a free web application. Record your cervical mucus and temperature observations each day, and keep your chart according to the Billings or FertilityCare method. No advertising, no predictions, hosted in France.',
 		socialTitle: 'Your cycle tracking notebook, simple and free · moncycle.app',
 		socialDescription: 'Record your cervical mucus and temperature observations, and find your Billings or FertilityCare chart anywhere. Free, no advertising, no predictions.',
@@ -21,7 +21,7 @@ export const ui = {
 		features: [
 			'Cervical mucus and period tracking',
 			'Basal body temperature tracking (optional)',
-			'Billings (CBF) and FertilityCare notation',
+			'Centre Billings France method and FertilityCare notation',
 			'PDF, CSV and NFP export',
 			'Email delivery of completed cycles (optional)',
 			'Sync across devices',
@@ -84,7 +84,7 @@ export const ui = {
 	},
 	// Block of this language on the selector page shown at "/"
 	selector: {
-		title: 'moncycle.app · cycle charting notebook for the Billings (CBF) and FertilityCare methods',
+		title: 'moncycle.app · cycle charting notebook for the Centre Billings France method and FertilityCare',
 		description: 'moncycle.app is a free cycle charting notebook for natural family planning methods (Billings, FertilityCare). Choose your language.',
 		text: 'Free cycle charting notebook for natural family planning methods (Billings, FertilityCare).',
 		cta: 'Continue in English',

@@ -3,20 +3,4 @@
 	.methods-summary { margin: 1.75rem 0; }
 	.methods-summary li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
 	.methods-summary b { font-size: 1.4rem; letter-spacing: -0.02em; }
-
-	.quote { max-width: 56rem; margin-bottom: 2.5rem; }
-	.quote p { font-size: clamp(1.2rem, 2.1vw, 1.6rem); letter-spacing: -0.015em; line-height: 1.42; }
-	.quote footer { margin-top: 0.9rem; color: var(--muted); }
-
-	.methods-table { margin-bottom: 2.5rem; }
-	.methods-table li { display: grid; grid-template-columns: 1.2fr 0.8fr 1.6fr; gap: 0.2rem 2rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
-	.methods-table h4 { font-size: inherit; font-weight: 700; letter-spacing: 0; line-height: inherit; }
-	.methods-table span { font-weight: 600; }
-	.methods-full { color: var(--accent); }
-
-	.inset { padding: clamp(1.4rem, 3vw, 2.25rem); border-radius: 1rem; background: var(--bg); }
-	.inset h4 { margin-bottom: 0.5rem; }
-	.inset p { max-width: 48rem; }
-
-	@media (max-width: 52rem) { .methods-table li { grid-template-columns: 1fr; } }
 }

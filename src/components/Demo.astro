@@ -1,7 +1,5 @@
 ---
 import DemoAccounts from './DemoAccounts.astro';
-import Fold from './Fold.astro';
-import { emojis } from '../data/emojis';
 import { urls } from '../data/site';
 import { getMessages } from '../i18n';
 import type { Lang } from '../i18n/config';
@@ -10,7 +8,7 @@ interface Props {
 	lang: Lang;
 }
 
-const { demo, folds } = getMessages(Astro.props.lang).home;
+const { demo } = getMessages(Astro.props.lang).home;
 const { accounts } = demo;
 ---
 <!-- Demo -->
@@ -22,25 +20,9 @@ const { accounts } = demo;
 		</video>
 		<div>
 			<h2 id="demo-title">{demo.title}</h2>
-			<DemoAccounts billings="Billings" fertilityCare={accounts.fertilityCare} password={accounts.password} />
+			<DemoAccounts {...accounts} />
 			<a class="button" href={urls.app} target="_blank" rel="noopener">{demo.button}</a>
 			<p class="small">{demo.note}</p>
 		</div>
-	</div>
-	<div class="container folds">
-		<Fold id="demo-accounts" tone="green" emoji={emojis.demo} {...folds.demo}>
-			<h4 class="fold-title">{demo.about}</h4>
-			<p class="lead" set:html={demo.lead} />
-			<div class="demo-explanation">
-				<div>
-					<h4>{accounts.title}</h4>
-					<p set:html={accounts.text} />
-				</div>
-				<div>
-					<DemoAccounts {...accounts} />
-					<a href={urls.app} target="_blank" rel="noopener">{accounts.button}</a>
-				</div>
-			</div>
-		</Fold>
 	</div>
 </section>

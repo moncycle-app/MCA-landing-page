@@ -10,7 +10,7 @@ export const faq: FaqEntry[] = [
 		theme: 'app',
 		question: `What is moncycle.app?`,
 		answer: [
-			`<p>moncycle.app is a cycle charting notebook designed for natural family planning methods: Billings (CBF) and FertilityCare, with or without temperature. You enter your observations. The application presents them as a chart and lets you export them. This free web application works on both phones and computers.</p>`,
+			`<p>moncycle.app is a cycle charting notebook designed for natural family planning methods: the Centre Billings France method and FertilityCare, with or without temperature. You enter your observations. The application presents them as a chart and lets you export them. This free web application works on both phones and computers.</p>`,
 			`<p>It is a wellness tool. It is not a medical device, a method of contraception or a diagnostic tool.</p>`,
 		],
 	},

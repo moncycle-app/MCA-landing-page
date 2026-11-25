@@ -29,14 +29,6 @@ export interface FeatureGroup {
 	features: Feature[];
 }
 
-export interface Method {
-	name: string;
-	compatibility: 'full' | 'partial';
-	badge: string;
-	/** HTML */
-	text: string;
-}
-
 export interface TechLink {
 	emoji: EmojiName;
 	href: string;

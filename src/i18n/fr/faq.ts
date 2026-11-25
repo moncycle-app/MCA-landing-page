@@ -10,7 +10,7 @@ export const faq: FaqEntry[] = [
 		theme: 'app',
 		question: `Qu’est-ce que moncycle.app&nbsp;?`,
 		answer: [
-			`<p>moncycle.app est un carnet de suivi de cycle conçu pour les méthodes de régulation naturelle des naissances&nbsp;: Billings (CBF) et FertilityCare, avec ou sans température. Vous saisissez vos observations&nbsp;; l’application les présente sous forme de tableau et permet de les exporter. Cette application web gratuite s’utilise aussi bien sur téléphone que sur ordinateur.</p>`,
+			`<p>moncycle.app est un carnet de suivi de cycle conçu pour les méthodes de régulation naturelle des naissances&nbsp;: la méthode du Centre Billings France et FertilityCare, avec ou sans température. Vous saisissez vos observations&nbsp;; l’application les présente sous forme de tableau et permet de les exporter. Cette application web gratuite s’utilise aussi bien sur téléphone que sur ordinateur.</p>`,
 			`<p>Il s’agit d’un outil de bien-être&nbsp;: ce n’est ni un dispositif médical, ni un moyen de contraception, ni un outil de diagnostic.</p>`,
 		],
 	},
