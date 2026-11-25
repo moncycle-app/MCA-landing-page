@@ -1,0 +1,33 @@
+---
+import { Picture } from 'astro:assets';
+import Fold from './Fold.astro';
+import installAndroid from '../assets/images/install_android.png';
+import installIphone from '../assets/images/install_iphone.png';
+import { emojis } from '../data/emojis';
+import { getMessages } from '../i18n';
+import type { Lang } from '../i18n/config';
+
+interface Props {
+	lang: Lang;
+}
+
+const { how, folds } = getMessages(Astro.props.lang).home;
+const { install } = how;
+const devices = [
+	{ image: installIphone, alt: install.iphoneAlt, text: install.iphone },
+	{ image: installAndroid, alt: install.androidAlt, text: install.android },
+];
+---
+<Fold id="install" tone="blue" emoji={emojis.phone} {...folds.install}>
+	<p class="lead" set:html={install.intro} />
+	<h4 class="fold-title">{install.title}</h4>
+	<div class="columns-2">
+		{devices.map(({ image, alt, text }) => (
+			<div class="install-device">
+				<Picture src={image} alt={alt} formats={['webp']} fallbackFormat="png" widths={[288, 576]} sizes="9rem" />
+				<p set:html={text} />
+			</div>
+		))}
+	</div>
+	<p set:html={install.note} />
+</Fold>

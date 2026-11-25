@@ -1,5 +1,6 @@
 ---
-import Icon from './Icon.astro';
+import Fold from './Fold.astro';
+import { emojis } from '../data/emojis';
 import { getMessages } from '../i18n';
 import type { Lang } from '../i18n/config';
 
@@ -8,23 +9,17 @@ interface Props {
 }
 
 const { home, techLinks } = getMessages(Astro.props.lang);
-const { tech } = home;
+const { tech, folds } = home;
 ---
-<!-- Technical -->
-<section class="section" id="tech" aria-labelledby="tech-title">
-	<div class="container">
-		<div class="section-head">
-			<h2 id="tech-title">{tech.title}</h2>
-			<p class="lead" set:html={tech.lead} />
-		</div>
-		<ul class="tech-list">
-				{techLinks.map(({ icon, href, title, text }) => (
-					<li>
-						<Icon name={icon} />
-						<h3><a href={href} target="_blank" rel="noopener" set:html={title} /></h3>
-						<p set:html={text} />
-					</li>
-				))}
-			</ul>
-	</div>
-</section>
+<Fold id="tech" tone="grey" emoji={emojis.code} {...folds.tech}>
+	<p class="lead" set:html={tech.lead} />
+	<ul class="columns-3 tech-links">
+		{techLinks.map(({ emoji, href, title, text }) => (
+			<li class="bulleted">
+				<span class="bullet" aria-hidden="true">{emojis[emoji]}</span>
+				<h4><a href={href} target="_blank" rel="noopener" set:html={title} /></h4>
+				<p set:html={text} />
+			</li>
+		))}
+	</ul>
+</Fold>

@@ -1,0 +1,18 @@
+---
+interface Props {
+	/** Labels of the two accounts and of their password */
+	billings: string;
+	fertilityCare: string;
+	password: string;
+}
+
+const { billings, fertilityCare, password } = Astro.props;
+---
+<dl class="demo-accounts">
+	<dt>{billings}</dt>
+	<dd>demo.bl@moncycle.app</dd>
+	<dt>{fertilityCare}</dt>
+	<dd>demo.fc@moncycle.app</dd>
+	<dt>{password}</dt>
+	<dd>demo</dd>
+</dl>

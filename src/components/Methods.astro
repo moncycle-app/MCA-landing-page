@@ -1,4 +1,6 @@
 ---
+import Fold from './Fold.astro';
+import { emojis } from '../data/emojis';
 import { getMessages } from '../i18n';
 import type { Lang } from '../i18n/config';
 
@@ -6,39 +8,39 @@ interface Props {
 	lang: Lang;
 }
 
-const m = getMessages(Astro.props.lang);
-const { methods: section } = m.home;
-const { methods } = m;
+const { home, methods: list } = getMessages(Astro.props.lang);
+const { methods, folds } = home;
 ---
-<!-- Natural methods -->
-<section class="section" id="methods" aria-labelledby="methods-title">
+<!-- Methods -->
+<section class="section section-follow" id="methods" aria-labelledby="methods-title">
 	<div class="container">
-		<div class="section-head">
-			<h2 id="methods-title">{section.title}</h2>
-		</div>
-
-		<blockquote class="methods-quote prose" cite={section.quoteUrl}>
-			<p set:html={section.quote} />
-			<footer set:html={section.quoteSource} />
-		</blockquote>
-
-		<p class="prose" set:html={section.intro} />
-
-		<div class="methods-grid">
-		<ul class="method-list">
-					{methods.map(({ name, compatibility, badge, text }) => (
+		<h2 id="methods-title">{methods.title}</h2>
+		<ul class="methods-summary">
+			{methods.summary.map(({ name, badge }) => <li><b>{name}</b> <span>{badge}</span></li>)}
+		</ul>
+		<p>{methods.note}</p>
+		<div class="folds">
+			<Fold tone="green" emoji={emojis.methods} {...folds.methods}>
+				<h4 class="fold-title">{methods.about}</h4>
+				<blockquote class="quote" cite={methods.quoteUrl}>
+					<p set:html={methods.quote} />
+					<footer set:html={methods.quoteSource} />
+				</blockquote>
+				<p set:html={methods.intro} />
+				<ul class="methods-table">
+					{list.map(({ name, compatibility, badge, text }) => (
 						<li>
-							<h3>{name}</h3>
-							<span class={`badge badge-${compatibility}`}>{badge}</span>
+							<h4>{name}</h4>
+							<span class={`methods-${compatibility}`}>{badge}</span>
 							<p set:html={text} />
 						</li>
 					))}
 				</ul>
-
-		<div class="brain">
-			<h3>{section.interpretation.title}</h3>
-			<p set:html={section.interpretation.text} />
-		</div>
+				<div class="inset">
+					<h4>{methods.interpretation.title}</h4>
+					<p set:html={methods.interpretation.text} />
+				</div>
+			</Fold>
 		</div>
 	</div>
 </section>

@@ -1,71 +1,61 @@
 @layer sections {
-	/* FAQ --------------------------------------------------------------- */
-	.faq-list {
+	/* Questions --------------------------------------------------------- */
+	.faq-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; }
+
+	.faq-head input {
+		width: min(23rem, 100vw - 2.5rem);
+		padding: 0.8rem 1rem;
+		border: 1.5px solid var(--muted);
+		border-radius: 0.7rem;
+		background: var(--paper);
+		font-size: 1rem;
+	}
+
+	.faq-head input::placeholder { color: var(--muted); opacity: 1; }
+
+	.faq-themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-top: 2rem; }
+
+	.faq-theme {
 		display: grid;
-		gap: var(--space-3);
-		max-width: 48rem;
-		margin-bottom: var(--space-6);
-	}
-
-	/* Large screens: heading pinned on the left, questions on the right */
-	@media (min-width: 60rem) {
-		.faq-layout {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-			gap: var(--space-7);
-			align-items: start;
-		}
-		.faq-layout .section-head {
-			position: sticky;
-			top: calc(var(--header-h) + var(--space-5));
-			margin-bottom: 0;
-		}
-		.faq-list { max-width: none; }
-	}
-
-	.faq-list details {
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-m);
-	}
-
-	.faq-list details[open] { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); }
-
-	.faq-list summary {
-		display: flex;
+		grid-template-columns: auto 1fr;
+		gap: 0 0.9rem;
 		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-4);
-		min-height: var(--tap);
-		padding: var(--space-4) var(--space-5);
-		cursor: pointer;
-		list-style: none;
+		padding: 0.9rem;
+		border: 0;
 		border-radius: var(--radius-m);
+		background: var(--tint);
+		text-align: left;
+		cursor: pointer;
 	}
 
-	.faq-list summary::-webkit-details-marker { display: none; }
+	.faq-theme .stamp { grid-row: 1 / 3; }
+	.faq-theme:hover .stamp { transform: rotate(-6deg) scale(1.08); }
+	.faq-theme[aria-pressed='true'] { box-shadow: inset 0 0 0 2.5px var(--accent); }
+	.faq-theme-name { align-self: end; color: var(--title); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+	.faq-theme-count { align-self: start; color: var(--muted); font-size: 0.9rem; }
 
-	.faq-list summary h3 { margin: 0; font-size: var(--step-0); font-weight: 600; }
+	.faq-status { margin: 1.25rem 0 0.75rem; }
+	.faq-group { display: grid; gap: 0.5rem; }
+	.faq-group h3 { margin: 1.5rem 0 0.3rem; font-size: 1.1rem; }
+	.js .faq-groups[data-single] h3 { display: none; }
+	/* before the script runs, only the first theme is shown */
+	.js [data-faq]:not([data-ready]) .faq-group:not(:first-child) { display: none; }
 
-	.faq-list summary::after {
-		content: "";
-		flex: none;
-		width: 0.6rem;
-		height: 0.6rem;
-		border-right: 2px solid var(--primary);
-		border-bottom: 2px solid var(--primary);
-		rotate: 45deg;
-		translate: 0 -0.15rem;
-		transition: rotate 0.2s var(--ease);
+	.question > summary, .question[open] > summary { grid-template-columns: 1fr auto; padding: 1.05rem 1.4rem; }
+	.question > summary h4 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+	.question[open] > summary { padding-block: 1.3rem 0.6rem; }
+	.question[open] > summary h4 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; }
+	.question .fold-body { padding: 0.3rem 1.4rem 2rem; }
+
+	.answer { max-width: 44rem; }
+	.answer p, .answer ul, .answer li { margin-bottom: 0.85rem; }
+	.answer li:not(.bulleted) { margin-left: 1.15rem; list-style: disc; }
+	.answer > :last-child { margin-bottom: 0; }
+
+	@media (max-width: 52rem) {
+		.faq-themes { grid-template-columns: 1fr 1fr; }
+		.faq-theme { grid-template-columns: 1fr; gap: 0.4rem; padding: 0.7rem; }
+		.faq-theme .stamp { grid-row: auto; width: 2.4rem; height: 2.4rem; font-size: 1.2rem; }
+		.question > summary::after { grid-column: 2; grid-row: 1; }
 	}
-
-	.faq-list details[open] summary::after { rotate: 225deg; translate: 0 0.15rem; }
-
-	@media (prefers-reduced-motion: reduce) {
-		.faq-list summary::after { transition: none; }
-	}
-
-	.faq-answer { padding: 0 var(--space-5) var(--space-5); }
-	.faq-answer > :last-child { margin-bottom: 0; }
-	.faq-answer ul { padding-left: 1.2rem; }
 }

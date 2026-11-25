@@ -1,0 +1,62 @@
+---
+import CycleRow from './CycleRow.astro';
+import { choices, cycle, cycleStart, daysFilled, stampSymbols } from '../data/example-cycles';
+import { getMessages } from '../i18n';
+import type { Lang } from '../i18n/config';
+import { addDays, tableDate } from '../utils/dates';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { table, home } = getMessages(lang);
+const heading = table.heading
+	.replace('{start}', tableDate(lang, addDays(cycleStart, 0)))
+	.replace('{end}', `<span data-cycle-end>${tableDate(lang, addDays(cycleStart, cycle.length - 1))}</span>`)
+	.replace('{count}', `<b data-cycle-count>${cycle.length}</b>`);
+const day = table.day.replace('{day}', `<span data-cycle-day>${daysFilled + 1}</span>`);
+const newestFirst = cycle.map((entry, i) => ({ entry, number: i + 1 })).reverse();
+const chips = [
+	{ name: 'sensation', label: table.sensations, words: choices.sensations },
+	{ name: 'observation', label: table.observations, words: choices.observations },
+] as const;
+---
+<!--
+	The whole example cycle is in the HTML. With JavaScript, scripts/cycle-table.ts takes back the last days and
+	lets the visitor fill them in. Nothing is stored or sent.
+-->
+<div
+	class="cycle"
+	data-cycle={daysFilled}
+	data-announce-day={table.announce.day}
+	data-announce-done={table.announce.done.replace('{count}', String(cycle.length))}
+>
+	<div class="cycle-form js-only" role="group" aria-label={table.entry}>
+		<b class="cycle-day" set:html={day} />
+		<div class="cycle-stamps" role="group" aria-label={table.stamps}>
+			{choices.stamps.map((stamp) => (
+				<button type="button" class={`stamp-${stamp}`} data-stamp={stamp} aria-pressed="false" aria-label={stampSymbols[stamp] ? table.stampNames[stamp] : undefined}>{stampSymbols[stamp] || table.stampNames[stamp]}</button>
+			))}
+		</div>
+		{chips.map(({ name, label, words }) => (
+			<div class="cycle-chips" role="group" aria-labelledby={`cycle-${name}`}>
+				<b id={`cycle-${name}`}>{label}</b>
+				{words.map((word) => <button type="button" data-word={name} aria-pressed="false">{table.words[word]}</button>)}
+			</div>
+		))}
+		<div class="actions">
+			<button type="button" class="button" data-cycle-next aria-disabled="true">{table.next}</button>
+			<button type="button" class="button button-outline" data-cycle-fill data-restart={table.restart}>{table.fill}</button>
+		</div>
+		<p class="small">{table.note}</p>
+		<p class="visually-hidden" role="status" data-cycle-status></p>
+	</div>
+	<div class="cycle-table">
+		<h3 set:html={heading} />
+		<ol class="cycle-rows" reversed aria-label={home.hero.screenshotAlt}>
+			{newestFirst.map(({ entry, number }) => <CycleRow lang={lang} number={number} day={entry} />)}
+		</ol>
+		<template data-cycle-pending><CycleRow lang={lang} number={daysFilled + 1} day={{ stamp: 'pending' }} /></template>
+	</div>
+</div>

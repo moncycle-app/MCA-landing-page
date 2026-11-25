@@ -1,0 +1,25 @@
+@layer sections {
+	/* Going further: content of the folded blocks ----------------------- */
+	.install-device { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: center; }
+	.install-device img { width: 100%; border: 1px solid var(--line); border-radius: 1rem; }
+
+	.timeline li { display: grid; grid-template-columns: 13rem 1fr; gap: 0.3rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+	.timeline time, .timeline h4 { color: var(--accent); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+	.timeline p { max-width: 44rem; }
+	.timeline p + p { margin-top: 0.9rem; }
+
+	.references { margin-top: 1.5rem; font-size: 0.97rem; }
+	.references h4 { margin-bottom: 0.5rem; }
+	.references li { margin: 0 0 0.35rem 1.1rem; list-style: disc; overflow-wrap: anywhere; }
+	.references p { overflow-wrap: anywhere; }
+
+	.tech-links h4 { margin-bottom: 0.4rem; }
+	.tech-links p { color: var(--muted); }
+
+	.terms-items { row-gap: 1.1rem; }
+
+	@media (max-width: 52rem) {
+		.timeline li { grid-template-columns: 1fr; }
+		.install-device { grid-template-columns: 7rem 1fr; }
+	}
+}

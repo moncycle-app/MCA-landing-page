@@ -1,10 +1,13 @@
 @layer components {
 	.container {
-		width: min(100% - 2 * var(--space-5), var(--container));
+		width: min(var(--container), 100% - 2.5rem);
 		margin-inline: auto;
 	}
 
-	.prose { max-width: var(--prose); }
+	.section { padding-block: var(--space-8); }
+	.section-follow { padding-top: 0; }
+	.sage { background: var(--sage); }
+	.small { margin-top: 1rem; color: var(--muted); font-size: var(--step--1); }
 
 	.visually-hidden {
 		position: absolute !important;
@@ -20,10 +23,9 @@
 		top: -10rem;
 		z-index: 100;
 		padding: var(--space-3) var(--space-4);
-		background: var(--surface);
-		color: var(--text);
 		border-radius: var(--radius-s);
-		box-shadow: var(--shadow);
+		background: var(--bg);
+		color: var(--text);
 	}
 
 	.skip-link:focus { top: var(--space-3); }
@@ -39,138 +41,93 @@
 		stroke-linejoin: round;
 	}
 
-	.logo {
-		width: 2rem;
-		height: 2rem;
-		border-radius: 3px;
-		box-shadow: 0 0 0 1px var(--border);
-		flex: none;
+	/* Logo and wordmark */
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		min-height: var(--tap);
+		font-size: 1.15rem;
+		text-decoration: none;
 	}
 
-	.wordmark {
-		font-family: var(--font-heading);
-		font-weight: 500;
-		font-size: 1.125rem;
-		letter-spacing: 0.01em;
-		color: var(--text);
-	}
-
-	.wordmark b { font-weight: 800; color: var(--primary); }
+	.brand b { font-weight: 800; }
+	.logo { width: 1.75rem; height: 1.75rem; flex: none; border-radius: 22%; }
 
 	/* Buttons */
 	.button {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: var(--space-2);
-		min-height: var(--tap);
-		padding: var(--space-2) var(--space-5);
-		border: 2px solid transparent;
-		border-radius: 999px;
-		font-family: var(--font-heading);
+		display: inline-block;
+		padding: 0.85rem 1.4rem;
+		border: 0;
+		border-radius: 0.6rem;
+		background: var(--button);
+		color: #fff;
+		font-size: 1.0625rem;
 		font-weight: 600;
-		font-size: var(--step-0);
-		line-height: 1.2;
+		line-height: 1.5;
 		text-decoration: none;
 		white-space: nowrap;
 		cursor: pointer;
-		transition: background-color 0.15s, border-color 0.15s, transform 0.15s var(--ease);
 	}
 
-	.button-primary { background: var(--button-bg); color: var(--button-text); }
-	.button-primary:hover { background: var(--button-bg-hover); }
+	.button:hover { background: var(--button-hover); }
+	.button:focus-visible { outline-color: var(--text); }
+	.button-outline, .button-outline:hover { background: none; color: inherit; box-shadow: inset 0 0 0 2px; }
+	.button[aria-disabled='true'] { opacity: 0.45; cursor: default; }
+	.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-	.button-secondary {
-		background: transparent;
-		color: var(--primary);
-		border-color: currentColor;
+	/* Tones: a tint and its accent. Titles inside a tinted block are a shade of the accent. */
+	.tone-green { --tint: var(--tint-green); --accent: var(--accent-green); }
+	.tone-yellow { --tint: var(--tint-yellow); --accent: var(--accent-yellow); }
+	.tone-blue { --tint: var(--tint-blue); --accent: var(--accent-blue); }
+	.tone-grey { --tint: var(--tint-grey); --accent: var(--accent-grey); }
+	.tone-red { --tint: var(--tint-red); --accent: var(--accent-red); }
+	[class*='tone-'] { --title: color-mix(in srgb, var(--accent) 70%, var(--text)); }
+
+	/* Emoji on a white stamp (decorative) */
+	.stamp {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border-radius: 0.65rem;
+		background: #fff;
+		box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / 11%);
+		font-size: 1.5rem;
+		font-style: normal;
+		transition: transform 0.2s var(--ease);
 	}
 
-	.button-secondary:hover { background: var(--primary-soft); }
+	/* The couple, with the squares that rise from the centre of the phone. The drawing is cut by the bottom
+	   of its frame only: the squares may leave it on the other sides (body clips the horizontal overflow). */
+	.couple-frame { display: flex; justify-content: center; clip-path: inset(-20rem -20rem 0); }
+	.couple { position: relative; flex: none; aspect-ratio: 928 / 1612; }
+	.couple img { width: 100%; height: 100%; }
+	.couple-squares { position: absolute; left: 85.3%; top: 38.3%; }
 
-	.button-small {
-		min-height: 2.5rem;
-		padding-inline: var(--space-4);
-		font-size: var(--step--1);
+	.couple-squares span {
+		position: absolute;
+		left: -0.5rem;
+		top: -0.5rem;
+		width: 1rem;
+		height: 1rem;
+		border-radius: 3px;
+		opacity: 0;
+		animation: square-rise 8s ease-out -1s infinite;
 	}
 
-	@media (prefers-reduced-motion: no-preference) {
-		.button:active { transform: translateY(1px); }
-	}
+	.couple-squares span:nth-child(1) { background: var(--logo-red); }
+	.couple-squares span:nth-child(2) { background: var(--logo-yellow); animation-delay: -3s; --drift: 1.3rem; }
+	.couple-squares span:nth-child(3) { background: var(--logo-green); animation-delay: -5s; --drift: 2.5rem; }
+	.couple-squares span:nth-child(4) { background: var(--logo-white); animation-delay: -7s; --drift: 1.6rem; }
 
-	.eyebrow {
-		font-family: var(--font-heading);
-		font-size: var(--step--1);
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--primary);
-		margin-bottom: var(--space-3);
-	}
+	@media (max-width: 52rem) { .couple-squares { --reach: 0.7; } }
 
-	.lead { font-size: var(--step-1); color: var(--muted); }
-
-	.card {
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-m);
-		padding: var(--space-5);
-	}
-
-	.note {
-		border-left: 4px solid var(--primary);
-		background: var(--primary-soft);
-		padding: var(--space-4) var(--space-5);
-		border-radius: 0 var(--radius-s) var(--radius-s) 0;
-	}
-
-	.note > :last-child { margin-bottom: 0; }
-
-	/* A phone-shaped frame around screenshots and the video */
-	.device {
-		display: block;
-		border: 6px solid var(--surface);
-		outline: 1px solid var(--border);
-		border-radius: 1.25rem;
-		overflow: hidden;
-		background: var(--surface);
-		box-shadow: var(--shadow);
-	}
-
-	.badge {
-		display: inline-block;
-		justify-self: start;
-		padding: 0.1rem 0.6rem;
-		border-radius: 999px;
-		font-size: var(--step--1);
-		font-weight: 600;
-		white-space: nowrap;
-	}
-
-	.badge-full { background: var(--primary-soft); color: var(--primary-strong); }
-	.badge-partial { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
-
-	/* Section shell */
-	.section { padding-block: var(--space-8); }
-	/* Every other visible section gets the alternate background, counted from the sections actually shown
-	   (the donation section can be switched off, the news section is hidden until there is news).
-	   #1e824c only reaches 4.3:1 on --surface-2: the alternate sections use the stronger green */
-	main > .section:nth-child(odd of .section:not([hidden])) { background: var(--surface-2); --primary: var(--primary-strong); }
-
-	.section-head { max-width: var(--prose); margin-bottom: var(--space-6); }
-	.section-head > :last-child { margin-bottom: 0; }
-
-	/* Reveal on load, never when motion is reduced */
-	@media (prefers-reduced-motion: no-preference) {
-		.rise { animation: rise 0.7s var(--ease) both; }
-		.rise-2 { animation-delay: 0.08s; }
-		.rise-3 { animation-delay: 0.16s; }
-		.rise-4 { animation-delay: 0.24s; }
-
-		@keyframes rise {
-			from { opacity: 0; transform: translateY(12px); }
-		}
+	@keyframes square-rise {
+		0% { opacity: 0; transform: scale(0.6); }
+		10% { opacity: 1; }
+		70% { opacity: 0.85; }
+		100% { opacity: 0; transform: translate(calc(var(--drift, 2.1rem) * var(--reach, 1)), calc(-13rem * var(--reach, 1))) rotate(40deg); }
 	}
 }
-
-/* ------------------------------------------------------------------ */

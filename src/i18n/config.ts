@@ -3,9 +3,9 @@
 //
 // Adding a language: see "Adding a language" in AGENTS.md.
 export const locales = {
-	fr: { label: 'Français', htmlLang: 'fr', ogLocale: 'fr_FR', dir: 'ltr' },
-	en: { label: 'English', htmlLang: 'en', ogLocale: 'en_US', dir: 'ltr' },
-} as const satisfies Record<string, { label: string; htmlLang: string; ogLocale: string; dir: 'ltr' | 'rtl' }>;
+	fr: { label: 'Français', htmlLang: 'fr', ogLocale: 'fr_FR', dateLocale: 'fr', dir: 'ltr' },
+	en: { label: 'English', htmlLang: 'en', ogLocale: 'en_US', dateLocale: 'en-GB', dir: 'ltr' },
+} as const satisfies Record<string, { label: string; htmlLang: string; ogLocale: string; dateLocale: string; dir: 'ltr' | 'rtl' }>;
 
 export type Lang = keyof typeof locales;
 

@@ -1,0 +1,26 @@
+---
+import type { Tone } from '../i18n/types';
+
+// Folded block: a native <details>, closed by default. All its text is in the static HTML.
+// scripts/folds.ts opens the blocks that contain the target of a link.
+interface Props {
+	tone: Tone;
+	/** Decorative emoji, shown on a white stamp */
+	emoji: string;
+	/** HTML */
+	title: string;
+	/** HTML, shown on the right while the block is closed */
+	preview: string;
+	id?: string;
+}
+
+const { tone, emoji, title, preview, id } = Astro.props;
+---
+<details class={`fold tone-${tone}`} id={id}>
+	<summary>
+		<i class="stamp" aria-hidden="true">{emoji}</i>
+		<h3 set:html={title} />
+		<span class="fold-preview" set:html={preview} />
+	</summary>
+	<div class="fold-body"><slot /></div>
+</details>

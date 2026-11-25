@@ -1,0 +1,27 @@
+---
+import { cycleStart, peakSymbol, stampSymbols, unionSymbol, type CycleDay } from '../data/example-cycles';
+import { getMessages } from '../i18n';
+import type { Lang } from '../i18n/config';
+import { addDays, tableDate, weekdayLetter } from '../utils/dates';
+
+interface Props {
+	lang: Lang;
+	/** Number of the day in the cycle, from 1 */
+	number: number;
+	day: CycleDay;
+}
+
+const { lang, number, day } = Astro.props;
+const { table } = getMessages(lang);
+const date = addDays(cycleStart, number - 1);
+const words = (list: CycleDay['observations'] = []) => list.map((word) => table.words[word]).join(', ');
+const observations = words(day.observations);
+const sensations = words(day.sensations);
+const isPending = day.stamp === 'pending';
+---
+<li class={`cycle-row stamp-${day.stamp}`} data-date={tableDate(lang, date)}>
+	<b>{number}</b>
+	<span class="cycle-stamp" role="img" aria-label={table.stampNames[day.stamp]}>{stampSymbols[day.stamp]}</span>
+	<div class="cycle-entry">{day.peak === true && <span class="cycle-marker" role="img" aria-label={table.peak}>{peakSymbol}</span>}{typeof day.peak === 'number' && <span class="cycle-marker">+{day.peak}</span>}{day.union && <><span role="img" aria-label={table.union}>{unionSymbol}</span>{' '}</>}{observations}{observations && sensations && ', '}{sensations && <b>{sensations}</b>}{day.comment && <em>{table.comments[day.comment]}</em>}{isPending && <em>{table.pending}</em>}</div>
+	<time datetime={date.toISOString().slice(0, 10)} class:list={{ sunday: date.getUTCDay() === 0 }}>{weekdayLetter(lang, date)} {tableDate(lang, date)}</time>
+</li>

@@ -1,3 +1,5 @@
+import { publisherLink } from './publisher';
+
 // Text of the page chrome: head, header, footer, banners, 404 page, language selector.
 // Convention: strings used as element content may contain HTML (entities such as &nbsp;, links);
 // strings used as attributes (alt, label…) are plain text.
@@ -5,7 +7,7 @@ export const ui = {
 	meta: {
 		title: 'moncycle.app · carnet de suivi de cycle gratuit pour les méthodes Billings (CBF) et FertilityCare',
 		description: 'moncycle.app est une application web gratuite qui permet de noter chaque jour vos observations de glaire cervicale et de température, et de tenir votre tableau selon la méthode Billings ou FertilityCare. Sans publicité, sans prédiction, hébergée en France.',
-		socialTitle: 'Votre carnet de cycle, simple et gratuit · moncycle.app',
+		socialTitle: 'Carnet de suivi de cycles, simple et libre · moncycle.app',
 		socialDescription: 'Notez votre glaire cervicale et votre température, retrouvez votre tableau Billings ou FertilityCare partout. Gratuit, sans publicité ni prédiction.',
 		socialImageAlt: 'Carte d’aperçu moncycle.app : « Votre carnet de cycle, simple et gratuit », avec une capture du tableau de l’application',
 	},
@@ -30,17 +32,11 @@ export const ui = {
 	skipLink: 'Aller au contenu',
 	header: {
 		navLabel: 'Navigation principale',
-		menu: 'Menu',
 		board: 'Mon tableau',
-		register: 'Créer mon compte',
 		links: [
-			{ href: '#how', label: 'Fonctionnement' },
-			{ href: '#features', label: 'Fonctionnalités' },
-			{ href: '#demo', label: 'Démo' },
 			{ href: '#methods', label: 'Méthodes' },
-			{ href: '#faq', label: 'Questions' },
+			{ href: '#demo', label: 'Démo' },
 			{ href: '#support', label: 'Soutenir' },
-			{ href: '#tech', label: 'Technique' },
 		],
 	},
 	language: {
@@ -54,29 +50,26 @@ export const ui = {
 	},
 	newsBanner: {
 		label: 'Dernière actualité',
-		tag: 'Actualité',
 		button: 'Lire l’article',
 	},
 	footer: {
-		about: 'moncycle.app est développée et distribuée par Tech&nbsp;4&nbsp;Fertility, association française à but non lucratif.',
+		about: `moncycle.app est développée et distribuée par ${publisherLink}, association française à but non lucratif.`,
 		coupleAlt: 'Le couple dessiné de moncycle.app, en buste, échangeant un sourire.',
-		organization: { title: 'Tech 4 Fertility', donate: 'Faire un don', terms: 'Conditions d’utilisation', news: 'Actualités' },
-		technical: { title: 'Liens techniques', source: 'Code source', api: 'Documentation de l’API', docker: 'Image Docker', yunohost: 'YunoHost', status: 'État du service' },
+		app: { title: 'L’application', register: 'Créer mon compte', board: 'Mon tableau', demo: 'Essayer la démo', install: 'Installer' },
 		help: {
 			title: 'Se faire accompagner',
 			links: [
 				{ label: 'Centre Billings France', href: 'https://www.methode-billings.com/trouver-un-formateur' },
 				{ label: 'Napro France', href: 'https://napro.fr/contacter-une-instructrice/' },
 			],
-			faq: 'Questions fréquentes',
 		},
+		organization: { title: 'Association', donate: 'Faire un don' },
 		contact: { title: 'Nous contacter', emailAlt: 'Adresse e-mail de contact (image)' },
+		technical: { title: 'Technique', source: 'Code source', api: 'API', docker: 'Docker', yunohost: 'YunoHost', status: 'État du service' },
+		terms: 'Conditions d’utilisation',
 		credits: 'Dessin&nbsp;: <a href="https://by-bm.fr" target="_blank" rel="noopener">by.bm</a>. Hébergement&nbsp;: OVH, en France. Surveillance&nbsp;: updown.io.',
 	},
 	gallery: {
-		title: 'Captures d’écran',
-		previous: 'Captures précédentes',
-		next: 'Captures suivantes',
 		lightbox: 'Capture d’écran agrandie',
 		close: 'Fermer',
 		lightboxPrevious: 'Capture précédente',

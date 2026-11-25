@@ -1,0 +1,18 @@
+---
+import Fold from './Fold.astro';
+import { emojis } from '../data/emojis';
+import { getMessages } from '../i18n';
+import type { Lang } from '../i18n/config';
+
+interface Props {
+	lang: Lang;
+}
+
+const { support, folds } = getMessages(Astro.props.lang).home;
+---
+<Fold id="donations" tone="green" emoji={emojis.donations} {...folds.donations}>
+	<h4 class="fold-title">{support.about}</h4>
+	<p class="lead" set:html={support.intro} />
+	<p set:html={support.details} />
+	<p>{support.note}</p>
+</Fold>

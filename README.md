@@ -22,7 +22,7 @@ public/            files served as is: favicons, CNAME, apple-touch-icon, video/
 src/
   assets/          images, screenshots and the font (optimised by Astro)
   components/      one component per section of the page (each takes a `lang` prop)
-  data/            language-independent data: screenshots, icons, site constants, structured data
+  data/            language-independent data: screenshots, icons, emojis, example cycles, site constants, structured data
   i18n/            the list of languages (config.ts) and, per language, all the text: UI, sections, FAQ,
                    features, methods, tech links, screenshots texts, terms of use, llms summary
   layouts/         BaseLayout (home pages) and LegalLayout (terms)

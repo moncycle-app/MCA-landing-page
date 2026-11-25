@@ -1,6 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
+import Fold from './Fold.astro';
 import Icon from './Icon.astro';
+import { emojis } from '../data/emojis';
 import { screenshots } from '../data/screenshots';
 import { getMessages } from '../i18n';
 import type { Lang } from '../i18n/config';
@@ -9,18 +11,12 @@ interface Props {
 	lang: Lang;
 }
 
-const { ui, screenshots: texts } = getMessages(Astro.props.lang);
+const { home, ui, screenshots: texts } = getMessages(Astro.props.lang);
 const { gallery } = ui;
 ---
-<div class="gallery" data-gallery>
-		<div class="gallery-head">
-			<h3 id="gallery-title">{gallery.title}</h3>
-			<div class="gallery-controls" hidden>
-				<button type="button" data-gallery-prev aria-controls="gallery-track" aria-label={gallery.previous}><Icon name="left" /></button>
-				<button type="button" data-gallery-next aria-controls="gallery-track" aria-label={gallery.next}><Icon name="right" /></button>
-			</div>
-		</div>
-		<ul class="gallery-track" id="gallery-track" tabindex="0" aria-labelledby="gallery-title">
+<Fold id="screenshots" tone="blue" emoji={emojis.screenshots} {...home.folds.screenshots}>
+	<div data-gallery>
+		<ul class="gallery">
 			{screenshots.map(({ id, image, wide }) => (
 				<li class:list={{ 'gallery-wide': wide }}><figure>
 					<a href={image.src}>
@@ -30,8 +26,7 @@ const { gallery } = ui;
 							formats={['webp']}
 							fallbackFormat="png"
 							widths={wide ? [720, 1440] : [360, 720]}
-							sizes={wide ? '28rem' : '14rem'}
-							pictureAttributes={{ class: 'device' }}
+							sizes={wide ? '(min-width: 52rem) 52rem, 90vw' : '(min-width: 52rem) 13rem, 45vw'}
 						/>
 					</a>
 					<figcaption>{texts[id].caption}</figcaption>
@@ -48,3 +43,4 @@ const { gallery } = ui;
 			<button type="button" class="lightbox-next" data-lightbox-next aria-label={gallery.lightboxNext}><Icon name="right" /></button>
 		</dialog>
 	</div>
+</Fold>

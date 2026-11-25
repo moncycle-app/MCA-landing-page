@@ -1,4 +1,6 @@
 ---
+import Fold from './Fold.astro';
+import { emojis } from '../data/emojis';
 import { getMessages } from '../i18n';
 import { legalPath, locales, otherLangs, type Lang } from '../i18n/config';
 
@@ -7,30 +9,27 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const { terms } = getMessages(lang).home;
+const { terms, faq, folds } = getMessages(lang).home;
 const more = terms.more.replace('{terms}', legalPath(lang));
 const others = otherLangs(lang);
+const bullets = [emojis.notebook, emojis.training, emojis.private, emojis.donations, emojis.export, emojis.time];
 ---
-<!-- Terms of service summary -->
-<section class="section" id="terms" aria-labelledby="terms-title">
-	<div class="container">
-		<div class="section-head">
-			<h2 id="terms-title">{terms.title}</h2>
-			<p class="lead" set:html={terms.lead} />
-		</div>
-		<ol class="terms-list">
-			{terms.items.map((item) => <li><p set:html={item} /></li>)}
-		</ol>
-		<p>
-			<Fragment set:html={more} />{' '}
-			{others.length > 0 && (
-				<>
-					<Fragment set:html={terms.alsoAvailable} />{' '}
-					{others.map((code, i) => (
-						<>{i > 0 && ', '}<a href={legalPath(code)} hreflang={locales[code].htmlLang} lang={locales[code].htmlLang}>{locales[code].label}</a></>
-					))}.
-				</>
-			)}
-		</p>
-	</div>
-</section>
+<Fold id="terms" tone="red" emoji={emojis.terms} {...folds.terms}>
+	<p class="lead" set:html={terms.lead} />
+	<ul class="columns-2 terms-items">
+		{terms.items.map((item, i) => <li class="bulleted"><span class="bullet" aria-hidden="true">{bullets[i]}</span><Fragment set:html={item} /></li>)}
+	</ul>
+	<h4 class="fold-title">{terms.title}</h4>
+	<p>
+		<Fragment set:html={more} />{' '}
+		{others.length > 0 && (
+			<>
+				<Fragment set:html={terms.alsoAvailable} />{' '}
+				{others.map((code, i) => (
+					<>{i > 0 && ', '}<a href={legalPath(code)} hreflang={locales[code].htmlLang} lang={locales[code].htmlLang}>{locales[code].label}</a></>
+				))}.
+			</>
+		)}
+	</p>
+	<p set:html={faq.warning} />
+</Fold>

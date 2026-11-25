@@ -1,0 +1,31 @@
+---
+import About from './About.astro';
+import Billings from './Billings.astro';
+import Donations from './Donations.astro';
+import Install from './Install.astro';
+import Tech from './Tech.astro';
+import Terms from './Terms.astro';
+import { getMessages } from '../i18n';
+import type { Lang } from '../i18n/config';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { more } = getMessages(lang).home;
+---
+<!-- Going further: everything else, folded -->
+<section class="section" id="more" aria-labelledby="more-title">
+	<div class="container">
+		<h2 id="more-title">{more.title}</h2>
+		<div class="folds">
+			<Donations lang={lang} />
+			<Install lang={lang} />
+			<Billings lang={lang} />
+			<Tech lang={lang} />
+			<Terms lang={lang} />
+			<About lang={lang} />
+		</div>
+	</div>
+</section>

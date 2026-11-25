@@ -7,7 +7,9 @@ function build(): void {
 	document.querySelectorAll('span.email').forEach((span) => {
 		const link = document.createElement('a');
 		link.href = `mailto:${address}`;
-		link.textContent = address;
+		// may wrap after the @ in a narrow column
+		const [user, domain] = address.split('@');
+		link.append(`${user}@`, document.createElement('wbr'), domain);
 		span.replaceWith(link);
 	});
 }

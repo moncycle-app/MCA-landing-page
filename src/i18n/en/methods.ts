@@ -4,13 +4,13 @@ export const methods: Method[] = [
 	{
 		name: 'Billings from Centre Billings France',
 		compatibility: 'full',
-		badge: '100% compatible',
+		badge: 'Compatible',
 		text: '<a href="https://www.methode-billings.com/trouver-un-formateur" target="_blank" rel="noopener">Find a teaching couple</a> through the Centre Billings France (aka CBF, website in French).',
 	},
 	{
 		name: 'FertilityCare',
 		compatibility: 'full',
-		badge: '100% compatible',
+		badge: 'Compatible',
 		text: '<a href="https://napro.fr/contacter-une-instructrice/" target="_blank" rel="noopener">Find an instructor</a> through Napro France (website in French).',
 	},
 	{

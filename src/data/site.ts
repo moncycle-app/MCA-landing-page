@@ -5,10 +5,7 @@ export const siteName = 'moncycle.app';
 export const publisherName = 'Tech 4 Fertility';
 
 /** Last modification of the home pages, for the sitemap */
-export const homeLastmod = '2026-11-24';
-
-/** Show the donation section (#support) and the links to it; off while the HelloAsso page does not exist */
-export const donationsEnabled = false;
+export const homeLastmod = '2026-11-25';
 
 /** Date of the fallback key figures written in the HTML of the home page (the texts are in src/i18n/<lang>/home.ts) */
 export const figuresDate = '2026-10-19';
@@ -23,6 +20,8 @@ export const urls = {
 	docker: 'https://hub.docker.com/r/jeanio/moncycle.app',
 	yunohost: 'https://install-app.yunohost.org/?app=moncycle',
 	license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+	// PLACEHOLDER: replace with the address of the HelloAsso page before publishing. Used by every donation link.
+	donate: 'https://www.helloasso.com/',
 	tech4fertility: 'https://tech4fertility.org/',
 	billingsTrainers: 'https://www.methode-billings.com/trouver-un-formateur',
 	fertilityCareInstructors: 'https://napro.fr/contacter-une-instructrice/',

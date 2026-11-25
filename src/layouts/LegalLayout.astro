@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import '../styles/legal.css';
 import { getMessages } from '../i18n';
 import SocialMeta from '../components/SocialMeta.astro';
@@ -23,7 +24,7 @@ const others = otherLangs(lang);
 	<SocialMeta lang={lang} url={canonical} title={page.socialTitle} description={page.description} localeAlternates />
 	<meta name="color-scheme" content="light dark">
 	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131715">
+	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18221c">
 	<meta name="description" content={page.description}>
 	<title>{page.title}</title>
 	<link rel="canonical" href={canonical}>
@@ -35,6 +36,8 @@ const others = otherLangs(lang);
 	<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
 	<link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+	<Font cssVariable="--font-montserrat" preload />
 </head>
 <body>
 

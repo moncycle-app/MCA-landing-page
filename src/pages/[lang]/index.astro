@@ -5,20 +5,16 @@ import Header from '../../components/Header.astro';
 import LanguageBanner from '../../components/LanguageBanner.astro';
 import NewsBanner from '../../components/NewsBanner.astro';
 import Hero from '../../components/Hero.astro';
-import HowItWorks from '../../components/HowItWorks.astro';
-import Features from '../../components/Features.astro';
+import Table from '../../components/Table.astro';
+import Cycles from '../../components/Cycles.astro';
 import Demo from '../../components/Demo.astro';
 import Methods from '../../components/Methods.astro';
-import Billings from '../../components/Billings.astro';
 import Faq from '../../components/Faq.astro';
+import More from '../../components/More.astro';
 import Support from '../../components/Support.astro';
-import Tech from '../../components/Tech.astro';
-import News from '../../components/News.astro';
-import Terms from '../../components/Terms.astro';
 import Footer from '../../components/Footer.astro';
 import { getMessages } from '../../i18n';
 import { homePath, langs, type Lang } from '../../i18n/config';
-import { donationsEnabled } from '../../data/site';
 import { faqPage, siteGraph } from '../../data/structured-data';
 import { screenshots } from '../../data/screenshots';
 
@@ -44,20 +40,17 @@ const structuredData = [siteGraph(Astro.site!, lang, screenshots[0].image.src), 
 
 	<LanguageBanner lang={lang} />
 	<Header lang={lang} />
-	<NewsBanner lang={lang} />
 
 	<main id="main">
 		<Hero lang={lang} />
-		<HowItWorks lang={lang} />
-		<Features lang={lang} />
+		<NewsBanner lang={lang} />
+		<Table lang={lang} />
 		<Demo lang={lang} />
+		<Cycles lang={lang} />
 		<Methods lang={lang} />
-		<Billings lang={lang} />
 		<Faq lang={lang} />
-		{donationsEnabled && <Support lang={lang} />}
-		<Tech lang={lang} />
-		<News lang={lang} />
-		<Terms lang={lang} />
+		<Support lang={lang} />
+		<More lang={lang} />
 	</main>
 
 	<Footer lang={lang} />

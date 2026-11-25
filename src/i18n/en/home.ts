@@ -4,8 +4,10 @@ import { publisherLink } from './publisher';
 // attributes (alt, label…) are plain text.
 export const home = {
 	hero: {
-		eyebrow: 'Billings (CBF) · FertilityCare · Temperature',
-		title: 'moncycle.app, the women’s cycle charting notebook for natural family planning methods',
+		keywords: 'Billings (CBF) · FertilityCare · Temperature',
+		title: 'Your cycle tracking notebook, simple and free',
+		tagline: 'For following the Billings and FertilityCare methods, on your phone and on your computer.',
+		about: 'moncycle.app, the women’s cycle charting notebook for natural family planning methods',
 		lead: 'Every evening, you record your observations of the day: your cervical mucus and your sensations. The application presents them as a clear chart, easy to read for you and for your teacher or instructor. It is free, has no advertising and makes no predictions.',
 		primary: 'Create my account',
 		secondary: 'Try the demo',
@@ -25,12 +27,11 @@ export const home = {
 		install: {
 			title: 'Install the application on your phone',
 			intro: 'moncycle.app is a web application. It is not available on the App Store or on Google Play. From your chart, add the page to your home screen. An icon appears, and the application then opens like any other app.',
-			steps: '<strong>On iPhone</strong>, in Safari: tap the Share button, then “Add to Home Screen”.<br>\n\t\t\t\t<strong>On Android</strong>, in Chrome: open the menu at the top right, then choose “Add to Home screen”.',
+			iphone: '<strong>On iPhone</strong>, in Safari: tap the Share button, then “Add to Home Screen”.',
+			android: '<strong>On Android</strong>, in Chrome: open the menu at the top right, then choose “Add to Home screen”.',
 			note: `${publisherLink} is preparing apps for iPhone and Android. Their release will be announced here. Until then, the web application is the only version available.`,
 			iphoneAlt: 'Safari share menu on iPhone, with the “Add to Home Screen” option circled.',
-			iphoneCaption: 'iPhone',
 			androidAlt: 'Chrome menu on Android, with the “Add to Home screen” option circled.',
-			androidCaption: 'Android',
 		},
 	},
 	features: {
@@ -48,7 +49,10 @@ export const home = {
 		},
 	},
 	demo: {
-		title: 'Discover the application',
+		title: 'Try it without signing up',
+		button: 'Open the demo',
+		note: 'Public accounts, reset every hour. Do not enter anything personal in them.',
+		about: 'Discover the application',
 		lead: 'The easiest way is to try it. Two demo accounts are open to everyone, with no sign-up.',
 		videoCaption: 'Entering a few days, then switching to the mini view (video without sound).',
 		accounts: {
@@ -61,7 +65,14 @@ export const home = {
 		},
 	},
 	methods: {
-		title: 'Natural family planning methods',
+		title: 'Your method, its notation',
+		summary: [
+			{ name: 'Billings (CBF)', badge: 'Compatible' },
+			{ name: 'FertilityCare', badge: 'Compatible' },
+			{ name: 'Cyclamen, SensiPlan, Méthode M', badge: 'Partly compatible' },
+		],
+		note: 'The interpretation of the chart is yours, with the help of your teacher or instructor.',
+		about: 'Natural family planning methods',
 		quote: '“These methods are based on knowledge of the signs of fertility in a woman’s cycle. In this way, the couple can know precisely which fertile or infertile times they are going through. Depending on their wish for a child, they can know the best time to conceive, or which times are infertile when they wish to space or limit births.”',
 		quoteSource: 'Source: <cite><a href="https://www.methodes-naturelles.fr/" target="_blank" rel="noopener">methodes-naturelles.fr</a></cite> (translated from French)',
 		quoteUrl: 'https://www.methodes-naturelles.fr/',
@@ -72,7 +83,6 @@ export const home = {
 		},
 	},
 	billings: {
-		eyebrow: 'History',
 		title: 'John and Evelyn Billings, the doctors who learned to read cervical mucus',
 		lead: 'In Melbourne, Australia, a couple of doctors, John and Evelyn Billings, profoundly changed the way the cycle is tracked. Their work moved cycle tracking away from calculating dates and towards reading the signs of the body.',
 				timeline: [
@@ -102,12 +112,23 @@ export const home = {
 		},
 	},
 	faq: {
-		title: 'Frequently asked questions',
+		title: 'Questions',
+		fullTitle: 'Frequently asked questions',
+		search: 'Search the questions',
+		placeholder: 'Search, for example “export”',
+		themesLabel: 'Themes',
+		themes: { app: 'The application', data: 'Account and data', methods: 'The methods', open: 'Open source and AI' },
+		count: { one: '1 question', many: '{count} questions' },
+		found: { one: 'One question found', many: '{count} questions found', none: 'No question found. Try another word, or choose a theme.' },
 		lead: 'Here you will find answers to the most common questions. To learn more, our <a href="{terms}">terms of service</a> explain how the application works and how your data is protected.',
 		warning: '<strong>Important notice.</strong> moncycle.app is a charting tool. It is not a medical device or a method of contraception. It does not replace training in a natural family planning method, nor the advice of a health professional. For any question about your fertility or the rules of your method, contact your teacher or instructor. For any medical question, see a health professional.',
 	},
 	support: {
-		title: 'Support moncycle.app',
+		title: 'Free, thanks to your donations',
+		lead: 'moncycle.app has no subscription and no advertising. It depends entirely on your donations.',
+		items: ['the servers and the emails, at OVH', 'security and fixes', 'improvements, year after year'],
+		payment: `Secure payment through HelloAsso, for the benefit of the association ${publisherLink}.`,
+		about: 'Support moncycle.app',
 		intro: 'moncycle.app is free: no subscription, no advertising and no sale of data. It depends entirely on your donations.',
 		details: `These donations pay for the servers and the sending of emails at OVH, the domain name, and the time needed to fix, secure and improve the application over the years. They go to ${publisherLink}, the association behind the project.`,
 		button: 'Donate',
@@ -116,13 +137,6 @@ export const home = {
 	tech: {
 		title: 'Technical information',
 		lead: 'moncycle.app is open-source software: a web application in HTML, CSS and JavaScript, with no build step, and an HTTP API in PHP that uses a MariaDB database.',
-	},
-	news: {
-		title: 'News',
-		lead: `All the news about moncycle.app and the association is published on the ${publisherLink} website, with an RSS feed to follow it.`,
-		all: 'All the news',
-		allUrl: 'https://tech4fertility.org/en/news/',
-		button: 'Read more',
 	},
 	terms: {
 		title: 'Terms of service and privacy',
@@ -138,5 +152,27 @@ export const home = {
 		// {terms} is replaced by the link to the terms of use of the page language
 		more: 'Please read the <a href="{terms}">full terms of service and privacy policy</a> (version&nbsp;2.0, in effect from 1&nbsp;November&nbsp;2026) before you create an account.',
 		alsoAvailable: 'The French version prevails. The terms are also available in:',
+	},
+	cycles: {
+		// {cycles} and {accounts}: live figures, with the fallback values of features.figures
+		title: '{cycles} cycles already recorded',
+		text: 'By {accounts} accounts, with no advertising and no predictions. The code is open source and the data is hosted in France by OVH.',
+		mini: 'Cycle from {start} to {end}, <b>{count}</b> days',
+		miniLabel: 'Two example cycles in the mini view',
+	},
+	more: { title: 'Going further' },
+	// Title and preview of the folded blocks
+	folds: {
+		how: { title: 'How it works, step by step', preview: 'From the account to the chart, in four steps' },
+		features: { title: 'All the features', preview: 'Entries, exports, devices, data' },
+		screenshots: { title: 'All the screenshots', preview: 'Ten screens of the application' },
+		demo: { title: 'About the demo accounts', preview: 'How to use them' },
+		methods: { title: 'Understanding these methods', preview: 'Definition and compatibility' },
+		donations: { title: 'What donations pay for', preview: 'Servers, emails, maintenance' },
+		install: { title: 'Install the application', preview: 'On iPhone and on Android' },
+		billings: { title: 'The story of John and Evelyn Billings', preview: 'From 1953 to the publication in The Lancet' },
+		tech: { title: 'Technical information', preview: 'Code, API, Docker, YunoHost' },
+		terms: { title: 'Terms and important notice', preview: 'What to know before you start' },
+		about: { title: 'About moncycle.app', preview: 'The application and the association' },
 	},
 };

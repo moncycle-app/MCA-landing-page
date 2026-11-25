@@ -1,10 +1,15 @@
 // Shapes of the content that exists once per language (src/i18n/<lang>/).
 // French is the reference: `Messages` (index.ts) is the type of the French messages, so a language
 // that misses or misspells a key does not compile.
-import type { IconName } from '../data/icons';
+import type { EmojiName } from '../data/emojis';
+import type { FaqTheme } from '../data/faq';
+
+/** Colour of a tinted block */
+export type Tone = 'green' | 'yellow' | 'blue' | 'grey' | 'red';
 
 export interface FaqEntry {
 	id: string;
+	theme: FaqTheme;
 	/** HTML (non-breaking spaces as entities) */
 	question: string;
 	/** HTML blocks (<p> or <ul>), in order */
@@ -12,7 +17,7 @@ export interface FaqEntry {
 }
 
 export interface Feature {
-	icon: IconName;
+	emoji: EmojiName;
 	/** HTML */
 	title: string;
 	/** HTML */
@@ -33,7 +38,7 @@ export interface Method {
 }
 
 export interface TechLink {
-	icon: IconName;
+	emoji: EmojiName;
 	href: string;
 	/** HTML */
 	title: string;

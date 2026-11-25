@@ -1,4 +1,5 @@
 ---
+import { faqBullets, faqThemes } from '../data/faq';
 import { getMessages } from '../i18n';
 import { legalPath, type Lang } from '../i18n/config';
 
@@ -8,27 +9,55 @@ interface Props {
 
 const { lang } = Astro.props;
 const { faq, home } = getMessages(lang);
-const lead = home.faq.lead.replace('{terms}', legalPath(lang));
+const text = home.faq;
+const lead = text.lead.replace('{terms}', legalPath(lang));
+const themes = faqThemes.map((theme) => {
+	const questions = faq.filter((entry) => entry.theme === theme.id);
+	const count = questions.length === 1 ? text.count.one : text.count.many.replace('{count}', String(questions.length));
+	return { ...theme, name: text.themes[theme.id], questions, count };
+});
+
+/** The answer, with the emojis of its list (if any) as bullets */
+function withBullets(id: string, answer: string[]): string {
+	const bullets = [...(faqBullets[id] ?? [])];
+	const html = answer.join('\n');
+	if (!bullets.length) return html;
+	return html.replaceAll('<li>', () => `<li class="bulleted"><span class="bullet" aria-hidden="true">${bullets.shift() ?? ''}</span>`);
+}
 ---
-<!-- FAQ -->
-<section class="section" id="faq" aria-labelledby="faq-title">
-	<div class="container faq-layout">
-		<div class="section-head">
-			<h2 id="faq-title">{home.faq.title}</h2>
-			<p class="lead" set:html={lead} />
+<!-- Questions: grouped by theme. With JavaScript (scripts/faq.ts): one theme at a time, and a search. -->
+<section class="section section-follow" id="faq" aria-labelledby="faq-title" data-faq data-found-one={text.found.one} data-found-many={text.found.many} data-found-none={text.found.none}>
+	<div class="container">
+		<div class="faq-head">
+			<h2 id="faq-title">{text.title}</h2>
+			<label class="js-only">
+				<span class="visually-hidden">{text.search}</span>
+				<input type="search" placeholder={text.placeholder} autocomplete="off" data-faq-search>
+			</label>
 		</div>
-
-		<div class="faq-main">
-			<div class="faq-list">
-				{faq.map(({ id, question, answer }) => (
-					<details id={id}>
-						<summary><h3 set:html={question} /></summary>
-						<div class="faq-answer" set:html={answer.join('\n')} />
-					</details>
-				))}
-			</div>
-
-			<p class="note prose" set:html={home.faq.warning} />
+		<div class="faq-themes js-only" role="group" aria-label={text.themesLabel}>
+			{themes.map(({ id, tone, emoji, name, count }, i) => (
+				<button type="button" class={`faq-theme tone-${tone}`} data-faq-theme={id} aria-pressed={i === 0 ? 'true' : 'false'}>
+					<i class="stamp" aria-hidden="true">{emoji}</i>
+					<span class="faq-theme-name">{name}</span>
+					<span class="faq-theme-count">{count}</span>
+				</button>
+			))}
 		</div>
+		<p class="small js-only faq-status" role="status" data-faq-status></p>
+		<div class="faq-groups" data-single>
+			{themes.map(({ id, tone, name, questions }) => (
+				<div class="faq-group" data-faq-group={id}>
+					<h3>{name}</h3>
+					{questions.map(({ id, question, answer }) => (
+						<details class={`fold question tone-${tone}`} name="faq" id={id}>
+							<summary><h4 set:html={question} /></summary>
+							<div class="fold-body"><div class="answer" set:html={withBullets(id, answer)} /></div>
+						</details>
+					))}
+				</div>
+			))}
+		</div>
+		<p class="small" set:html={lead} />
 	</div>
 </section>

@@ -1,80 +1,28 @@
 @layer sections {
-	/* News -------------------------------------------------------------- */
-	.news-banner {
-		background: var(--primary-soft);
-		border-bottom: 1px solid var(--border);
+	/* News banner, filled and revealed by scripts/news.ts --------------- */
+	.news-banner { overflow: clip; background: var(--tint); interpolate-size: allow-keywords; transition: height 0.35s ease; }
+	@starting-style { .news-banner { height: 0; } }
+
+	.news-banner-inner { display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: center; padding-block: 1.75rem; }
+	.news-banner h2 { color: var(--title); font-size: clamp(1.15rem, 1.9vw, 1.4rem); letter-spacing: -0.02em; line-height: 1.25; }
+	.news-banner p { max-width: 52rem; margin-top: 0.35rem; font-size: 1rem; line-height: 1.5; }
+
+	.news-banner-button {
+		padding: 0.65rem 1.2rem;
+		border: 2px solid var(--accent);
+		border-radius: 0.6rem;
+		color: var(--title);
+		font-weight: 600;
+		text-align: center;
+		text-decoration: none;
+		white-space: nowrap;
 	}
 
-	.news-banner[hidden], .news[hidden], [data-news-nav][hidden] { display: none; }
+	.news-banner-button:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 
-	.news-banner-inner {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: center;
-		gap: var(--space-2) var(--space-4);
-		padding-block: var(--space-3);
-	}
-
-	.news-banner-text { margin: 0; font-size: var(--step-0); color: var(--text); }
-
-	.news-banner-tag {
-		margin-right: var(--space-1);
-		color: var(--primary-strong);
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-	}
-
-	.news-banner-button { background: var(--button-bg); color: var(--button-text); }
-	.news-banner-button:hover { background: var(--button-bg-hover); }
-
-	.news-layout .section-head .lead { margin-bottom: var(--space-5); }
-
-	.news-box {
-		position: relative;
-		overflow: hidden;
-		padding: var(--space-6);
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-l);
-		box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 6%, transparent), 0 12px 32px -16px color-mix(in srgb, var(--text) 18%, transparent);
-	}
-
-	/* Accent bar along the top edge of the card */
-	.news-box::before {
-		content: '';
-		position: absolute;
-		inset: 0 0 auto;
-		height: 4px;
-		background: var(--primary);
-	}
-
-	.news-box .eyebrow { margin-bottom: var(--space-2); }
-	.news-box h3 { font-size: var(--step-1); margin-bottom: var(--space-1); }
-
-	.news-box time {
-		display: block;
-		margin-bottom: var(--space-3);
-		font-size: var(--step--1);
-		color: var(--muted);
-	}
-
-	.news-box p:not(.eyebrow) { margin-bottom: var(--space-5); }
-
-	/* Large screens: introduction on the left, latest article on the right */
-	@media (min-width: 60rem) {
-		.news-layout {
-			display: grid;
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-			gap: var(--space-7);
-			align-items: center;
-		}
-		.news-layout .section-head { margin-bottom: 0; }
-	}
-
-	/* Small screens: lighter padding, full-width buttons */
-	@media (max-width: 30rem) {
-		.news-box { padding: var(--space-5); }
-		.news-layout .button { width: 100%; white-space: normal; }
+	@media (max-width: 52rem) {
+		.news-banner-inner { grid-template-columns: auto 1fr; gap: 0.9rem 1rem; align-items: start; }
+		.news-banner p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+		.news-banner-button { grid-column: 1 / 3; }
 	}
 }

@@ -1,33 +1,18 @@
 /*
 ** moncycle.app -- terms of service: the style shared by /<lang>/term_of_service.html (one page per language)
 **
-** One column. Light or dark, from the browser's own setting. The green of the app is for the titles only.
+** One column. Same tokens as the rest of the site, light or dark. The green of the app is for the titles only.
 ** The HTML stays plain (h1-h3, p, ul, table, b, i, mark): the few rules by id or class are noted below.
 ** Print: white page, black text, no navigation, external links spelled out.
 */
 
-:root {
-	color-scheme: light dark;
-	--bg: #ffffff;
-	--text: #1d2421;
-	--muted: #5a6560;
-	--line: #d8dedb;
-	--soft: #f3f6f4;
-	--title: #1e824c;
-	--mark-bg: #ffe58a;
-	--mark-text: #1d2421;
-}
+@import './tokens.css';
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--bg: #131715;
-		--text: #e3e8e5;
-		--muted: #9aa5a0;
-		--line: #2e3733;
-		--soft: #1b211e;
-		--mark-bg: #6b5a12;
-		--mark-text: #ffffff;
-	}
+:root {
+	--soft: var(--tint-green);
+	--title: var(--accent-green);
+	--mark-bg: var(--tint-yellow);
+	--mark-text: var(--text);
 }
 
 html {
@@ -45,7 +30,7 @@ body {
 	padding: 1.5rem 1.25rem 4rem;
 	background: var(--bg);
 	color: var(--text);
-	font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	font: 500 1.0625rem/1.65 var(--font);
 	overflow-wrap: break-word;
 }
 
@@ -203,6 +188,8 @@ th {
 
 	th, td {
 		padding: .5rem .35rem;
+		overflow-wrap: anywhere;
+		hyphens: auto;
 	}
 }
 
@@ -215,6 +202,7 @@ th {
 		--muted: #444444;
 		--line: #bbbbbb;
 		--soft: #ffffff;
+		--title: #1e824c;
 	}
 
 	@page {

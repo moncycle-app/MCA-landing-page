@@ -1,5 +1,7 @@
 ---
-import Icon from './Icon.astro';
+import Couple from './Couple.astro';
+import { emojis } from '../data/emojis';
+import { urls } from '../data/site';
 import { getMessages } from '../i18n';
 import type { Lang } from '../i18n/config';
 
@@ -7,23 +9,22 @@ interface Props {
 	lang: Lang;
 }
 
-const { support } = getMessages(Astro.props.lang).home;
+const { home, ui } = getMessages(Astro.props.lang);
+const { support } = home;
+const icons = [emojis.servers, emojis.shield, emojis.methods];
 ---
 <!-- Support -->
-<section class="section" id="support" aria-labelledby="support-title">
-	<div class="container">
-		<div class="support">
-			<div>
-				<h2 id="support-title">{support.title}</h2>
-				<p set:html={support.intro} />
-				<p set:html={support.details} />
-			</div>
-			<div class="support-cta">
-				<Icon name="heart" class="icon-heart" />
-				<!-- CONFIG: HelloAsso donation page. This href is the only place the URL lives (placeholder until the page exists). -->
-				<a class="button button-primary" href="#support" id="donate-link">{support.button}</a>
-				<p>{support.note}</p>
-			</div>
+<section class="section sage support" id="support" aria-labelledby="support-title">
+	<div class="container support-grid">
+		<div class="support-text">
+			<h2 id="support-title">{support.title}</h2>
+			<p class="support-lead" set:html={support.lead} />
+			<ul class="support-items">
+				{support.items.map((item, i) => <li><i class="stamp" aria-hidden="true">{icons[i]}</i><span set:html={item} /></li>)}
+			</ul>
+			<a class="button support-button" href={urls.donate} target="_blank" rel="noopener">{support.button} <i aria-hidden="true">{emojis.heart}</i></a>
+			<p class="support-payment" set:html={support.payment} />
 		</div>
+		<Couple alt={ui.footer.coupleAlt} sizes="(min-width: 52rem) 27rem, 20rem" />
 	</div>
 </section>

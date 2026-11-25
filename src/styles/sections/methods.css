@@ -1,55 +1,22 @@
 @layer sections {
 	/* Methods ----------------------------------------------------------- */
-	.methods-quote {
-		margin: 0 0 var(--space-6);
-		padding: 0 0 0 var(--space-5);
-		border-left: 4px solid var(--logo-yellow);
-		font-size: var(--step-1);
-		font-style: italic;
-	}
+	.methods-summary { margin: 1.75rem 0; }
+	.methods-summary li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+	.methods-summary b { font-size: 1.4rem; letter-spacing: -0.02em; }
 
-	.methods-quote p { margin-bottom: var(--space-2); }
-	.methods-quote footer { font-size: var(--step--1); font-style: normal; color: var(--muted); }
+	.quote { max-width: 56rem; margin-bottom: 2.5rem; }
+	.quote p { font-size: clamp(1.2rem, 2.1vw, 1.6rem); letter-spacing: -0.015em; line-height: 1.42; }
+	.quote footer { margin-top: 0.9rem; color: var(--muted); }
 
-	.method-list {
-		list-style: none;
-		padding: 0;
-		margin: 0 0 var(--space-6);
-		display: grid;
-		gap: var(--space-3);
-	}
+	.methods-table { margin-bottom: 2.5rem; }
+	.methods-table li { display: grid; grid-template-columns: 1.2fr 0.8fr 1.6fr; gap: 0.2rem 2rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+	.methods-table h4 { font-size: inherit; font-weight: 700; letter-spacing: 0; line-height: inherit; }
+	.methods-table span { font-weight: 600; }
+	.methods-full { color: var(--accent); }
 
-	.method-list li {
-		display: grid;
-		gap: var(--space-1) var(--space-4);
-		padding: var(--space-4) var(--space-5);
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-m);
-	}
+	.inset { padding: clamp(1.4rem, 3vw, 2.25rem); border-radius: 1rem; background: var(--bg); }
+	.inset h4 { margin-bottom: 0.5rem; }
+	.inset p { max-width: 48rem; }
 
-	.method-list h3 { margin: 0; font-size: var(--step-0); }
-	.method-list p { margin: 0; color: var(--muted); font-size: var(--step--1); }
-
-	@media (min-width: 40rem) {
-		.method-list li { grid-template-columns: 1fr auto; align-items: center; }
-		.method-list .badge { grid-column: 2; grid-row: 1; }
-		.method-list p { grid-column: 1 / -1; }
-	}
-
-	@media (min-width: 64rem) {
-		.methods-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-7); align-items: start; }
-		.methods-grid .brain { position: sticky; top: calc(var(--header-h) + var(--space-5)); }
-	}
-
-	.brain {
-		display: grid;
-		gap: var(--space-4);
-		padding: var(--space-6);
-		border-radius: var(--radius-l);
-		background: var(--primary-soft);
-	}
-
-	.brain h3 { font-size: var(--step-2); color: var(--primary-strong); margin: 0; }
-	.brain p { margin: 0; }
+	@media (max-width: 52rem) { .methods-table li { grid-template-columns: 1fr; } }
 }

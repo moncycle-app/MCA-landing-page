@@ -1,0 +1,149 @@
+@layer sections {
+	/* Interactive table, a copy of the table of the application ------------------------------------------ */
+	.cycle {
+		display: grid;
+		grid-template-columns: 22rem 1fr;
+		gap: var(--gap-columns);
+		align-items: start;
+		margin-top: 2.5rem;
+	}
+
+	html:not(.js) .cycle { grid-template-columns: 1fr; }
+
+	.cycle-day { font-size: 1.15rem; }
+	.cycle-stamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0.8rem 0 1.4rem; }
+
+	.cycle-stamps button {
+		height: 3.6rem;
+		padding: 0;
+		border: 1px solid rgb(0 0 0 / 13%);
+		border-radius: var(--radius-s);
+		font-size: 0.9rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: transform 0.15s;
+	}
+
+	.cycle-stamps button:not([aria-disabled='true']):hover { transform: translateY(-2px); }
+	.cycle-stamps button[aria-pressed='true'], .cycle-stamps button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+	.cycle-stamps .stamp-red { background: var(--stamp-red); color: #fff; }
+	.cycle-stamps .stamp-yellow { background: var(--stamp-yellow); color: #222; }
+	.cycle-stamps .stamp-green { background: #3f8252; color: #fff; }
+	.cycle-stamps .stamp-baby { background: #fff; color: #222; border-color: #bbb; }
+
+	.cycle-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+	.cycle-chips b { flex-basis: 100%; }
+
+	.cycle-chips button {
+		min-width: var(--tap);
+		min-height: var(--tap);
+		padding: 0.4rem 0.7rem;
+		border: 1px solid var(--line);
+		border-radius: 0.45rem;
+		background: none;
+		font-size: 0.95rem;
+		cursor: pointer;
+	}
+
+	.cycle-chips button[aria-pressed='true'] { background: var(--button); border-color: var(--button); color: #fff; }
+	.cycle-chips button:focus-visible { outline-color: var(--text); }
+	.cycle-form button[aria-disabled='true'] { cursor: default; }
+	.cycle-stamps button[aria-disabled='true'], .cycle-chips button[aria-disabled='true'] { opacity: 0.55; }
+
+	.cycle-table {
+		position: relative;
+		min-width: 0;
+		padding: 1.4rem;
+		border: 1px solid var(--line);
+		border-radius: 1rem;
+		background: var(--paper);
+	}
+
+	.cycle-table h3 { line-height: 1.55; margin-bottom: 0.9rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--line); }
+	.cycle-table h3 i { color: var(--muted); font-style: normal; }
+	.cycle-table h3 b { color: var(--accent-green); font-weight: 800; }
+
+	.cycle-rows { display: grid; align-content: start; gap: 3px; }
+
+	/* With JavaScript, only the days the script starts from are shown until it runs (newest first) */
+	.js .cycle:not([data-ready]) .cycle-row:nth-child(-n + 12) { display: none; }
+
+	.cycle-row {
+		display: grid;
+		grid-template-columns: 2rem 1.75rem 1fr auto;
+		gap: 0.6rem;
+		align-items: center;
+		min-height: 1.75rem;
+		padding-right: 0.8rem;
+		border-radius: 0.45rem;
+		background: var(--row);
+		font-family: var(--font-table);
+		font-weight: 400;
+		line-height: 1.3;
+	}
+
+	.cycle-row > b { color: var(--number); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+	.cycle-row time { color: var(--muted); font-size: 0.85rem; letter-spacing: 0.04em; white-space: nowrap; }
+	.cycle-row time.sunday { color: var(--text); font-weight: 700; }
+	.cycle-row em { margin-left: 0.4em; color: var(--muted); font-size: 0.92em; }
+
+	.cycle-row.stamp-red { --row: var(--tint-red); --number: var(--accent-red); }
+	.cycle-row.stamp-yellow { --row: var(--tint-yellow); --number: var(--accent-yellow); }
+	.cycle-row.stamp-green { --row: var(--tint-green); --number: var(--accent-green); }
+	.cycle-row.stamp-baby { --row: var(--tint-grey); --number: var(--accent-grey); }
+	.cycle-row.stamp-unknown { --row: var(--tint-blue); --number: var(--accent-blue); }
+	.cycle-row.stamp-pending { --row: var(--tint-pending); --number: var(--accent-yellow); }
+
+	/* Darker tints than the rest of the page in dark mode, as in the application */
+	@media (prefers-color-scheme: dark) {
+		.cycle-table {
+			--tint-red: #260c0f;
+			--tint-yellow: #272006;
+			--tint-green: #0e1f15;
+			--tint-grey: #1d1d1d;
+			--tint-blue: #141f2c;
+			--accent-yellow: #f2cc47;
+		}
+	}
+
+	.cycle-marker {
+		margin-right: 0.5em;
+		padding: 0.1em 0.45em;
+		border-radius: 0.3rem;
+		background: color-mix(in srgb, var(--marker) 18%, transparent);
+		color: var(--marker);
+		font-size: 0.88em;
+		font-weight: 700;
+	}
+
+	/* Stamps of the table and of the mini view */
+	.cycle-stamp {
+		display: grid;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 0.4rem;
+		box-shadow: inset 0 0 0 1px rgb(0 0 0 / 12%);
+		font-size: 1rem;
+	}
+
+	.stamp-red > .cycle-stamp { background: var(--stamp-red); }
+	.stamp-yellow > .cycle-stamp { background: var(--stamp-yellow); }
+	.stamp-green > .cycle-stamp { background: var(--stamp-green); }
+	.stamp-baby > .cycle-stamp { background: var(--stamp-white); box-shadow: inset 0 0 0 1.5px #ccc; }
+	.stamp-unknown > .cycle-stamp { background: repeating-linear-gradient(45deg, #d4e7fb 0 4px, #eef6fe 4px 8px); color: #3d62a0; font-weight: 700; }
+	.stamp-pending > .cycle-stamp { background: repeating-linear-gradient(45deg, #fdeeb0 0 4px, #fff8dc 4px 8px); }
+
+	.cycle-row.in { animation: row-in 0.3s ease-out; }
+	.cycle-row.pop .cycle-stamp { animation: stamp-in 0.35s var(--ease); }
+
+	@keyframes row-in { from { opacity: 0; transform: translateY(-1.2rem); } }
+	@keyframes stamp-in { from { opacity: 0; transform: scale(1.9) rotate(-14deg); } }
+
+	@media (max-width: 52rem) {
+		.cycle { grid-template-columns: minmax(0, 1fr); }
+		.cycle-table { padding: 1rem 0.7rem; }
+		.cycle-row { grid-template-columns: 1.5rem 1.75rem 1fr auto; gap: 0.45rem; padding-right: 0.5rem; font-size: 0.9rem; }
+		.cycle-row time { font-size: 0.7rem; }
+	}
+}

@@ -1,0 +1,29 @@
+---
+import { Picture } from 'astro:assets';
+import couple from '../assets/images/couple-hero.png';
+
+// The drawing by by.bm, always in its watermarked version (see AGENTS.md), and the squares of the logo
+// rising from the phone. The size of .couple is set by the section that uses it.
+interface Props {
+	alt: string;
+	sizes: string;
+	eager?: boolean;
+}
+
+const { alt, sizes, eager = false } = Astro.props;
+---
+<div class="couple-frame">
+	<div class="couple">
+		<Picture
+			src={couple}
+			alt={alt}
+			formats={['webp']}
+			fallbackFormat="png"
+			widths={[464, 696, 928]}
+			sizes={sizes}
+			loading={eager ? 'eager' : 'lazy'}
+			fetchpriority={eager ? 'high' : 'auto'}
+		/>
+		<div class="couple-squares" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+	</div>
+</div>

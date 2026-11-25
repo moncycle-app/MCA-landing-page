@@ -4,8 +4,10 @@ import { publisherLink } from './publisher';
 // attributes (alt, label…) are plain text.
 export const home = {
 	hero: {
-		eyebrow: 'Billings (CBF) · FertilityCare · Température',
-		title: 'moncycle.app, le carnet de suivi de cycle féminin au service des méthodes de régulation naturelle des naissances',
+		keywords: 'Billings (CBF) · FertilityCare · Température',
+		title: 'Votre carnet de suivi de cycles, simple et libre',
+		tagline: 'Pour suivre les méthodes Billings et FertilityCare, sur téléphone et sur ordinateur.',
+		about: 'moncycle.app, le carnet de suivi de cycle féminin au service des méthodes de régulation naturelle des naissances',
 		lead: 'Chaque soir, vous notez vos observations de la journée&nbsp;: glaire cervicale et vos sensations. L’application les présente sous la forme d’un tableau clair, lisible par vous comme par votre moniteur ou votre instructrice. Elle est gratuite, sans publicité et ne fait aucune prédiction.',
 		primary: 'Créer mon compte',
 		secondary: 'Essayer la démo',
@@ -20,17 +22,16 @@ export const home = {
 			{ title: 'Vous créez votre compte', text: 'Choisissez la méthode suivie, un pseudonyme (vos initiales suffisent) et une adresse e-mail qui ne révèle pas votre nom. Cliquez ensuite sur le lien de confirmation reçu par e-mail&nbsp;: votre tableau est prêt.' },
 			{ title: 'Chaque soir, vous notez la journée', text: 'Vous saisissez vos sensations et vos observations, vos règles, et votre température si vous la mesurez. Vous choisissez ensuite le tampon de couleur correspondant à la journée.' },
 			{ title: 'Le tableau se construit', text: 'Jour après jour, dans la notation officielle de la méthode choisie. Si vous mesurez votre température, sa courbe s’affiche au-dessus du cycle.' },
-			{ title: 'Vous l’exportez ou le partagez', text: 'Exportez vos cycles en au format PDF, CSV ou NFP à tout moment. Vous pouvez aussi activer l’envoi automatique par e-mail de chaque cycle terminé, à votre adresse et à cinq destinataires au plus, comme votre conjoint, votre moniteur ou votre instructrice.' },
+			{ title: 'Vous l’exportez ou le partagez', text: 'Exportez vos cycles au format PDF, CSV ou NFP à tout moment. Vous pouvez aussi activer l’envoi automatique par e-mail de chaque cycle terminé, à votre adresse et à cinq destinataires au plus, comme votre conjoint, votre moniteur ou votre instructrice.' },
 		],
 		install: {
 			title: 'Installer l’application sur votre téléphone',
 			intro: 'moncycle.app est une application web&nbsp;: elle n’est disponible ni sur l’App Store, ni sur Google Play. Depuis votre tableau, ajoutez la page à l’écran d’accueil&nbsp;: une icône apparaît, et l’application s’ouvre ensuite comme n’importe quelle autre.',
-			steps: '<strong>Sur iPhone</strong>, dans Safari&nbsp;: touchez le bouton Partager, puis «&nbsp;Sur l’écran d’accueil&nbsp;».<br>\n\t\t\t\t<strong>Sur Android</strong>, dans Chrome&nbsp;: ouvrez le menu en haut à droite, puis choisissez «&nbsp;Ajouter à l’écran d’accueil&nbsp;».',
+			iphone: '<strong>Sur iPhone</strong>, dans Safari&nbsp;: touchez le bouton Partager, puis «&nbsp;Sur l’écran d’accueil&nbsp;».',
+			android: '<strong>Sur Android</strong>, dans Chrome&nbsp;: ouvrez le menu en haut à droite, puis choisissez «&nbsp;Ajouter à l’écran d’accueil&nbsp;».',
 			note: `${publisherLink} prépare des applications pour iPhone et Android. Leur sortie sera annoncée ici&nbsp;; en attendant, l’application web reste la seule version disponible.`,
 			iphoneAlt: 'Menu de partage de Safari sur iPhone, avec l’option « Sur l’écran d’accueil » entourée.',
-			iphoneCaption: 'iPhone',
 			androidAlt: 'Menu de Chrome sur Android, avec l’option « Ajouter à l’écran d’accueil » entourée.',
-			androidCaption: 'Android',
 		},
 	},
 	features: {
@@ -48,7 +49,10 @@ export const home = {
 		},
 	},
 	demo: {
-		title: 'Découvrir l’application',
+		title: 'Essayez sans vous inscrire',
+		button: 'Ouvrir la démo',
+		note: 'Comptes publics, réinitialisés toutes les heures. N’y notez rien de personnel.',
+		about: 'Découvrir l’application',
 		lead: 'Le plus simple est de l’essayer&nbsp;: deux comptes de démonstration sont accessibles à tous, sans inscription.',
 		videoCaption: 'Saisie de quelques journées, puis passage à la vue mini (vidéo sans son).',
 		accounts: {
@@ -61,7 +65,14 @@ export const home = {
 		},
 	},
 	methods: {
-		title: 'Les méthodes de régulation naturelle des naissances',
+		title: 'Votre méthode, sa notation',
+		summary: [
+			{ name: 'Billings (CBF)', badge: 'Compatible' },
+			{ name: 'FertilityCare', badge: 'Compatible' },
+			{ name: 'Cyclamen, SensiPlan, Méthode M', badge: 'Partiellement compatible' },
+		],
+		note: 'L’interprétation du tableau vous appartient, avec l’aide de votre moniteur ou de votre instructrice.',
+		about: 'Les méthodes de régulation naturelle des naissances',
 		quote: '«&nbsp;Ce sont des méthodes basées sur la connaissance des signes de fertilité du cycle féminin. Le couple peut ainsi connaître avec précision les périodes fertiles ou infertiles qu’il traverse. En fonction de son projet d’enfant, il peut ainsi connaitre le meilleur moment pour transmettre la vie, ou quelles sont ses périodes infertiles lorsqu’il souhaite espacer ou limiter les naissances.&nbsp;»',
 		quoteSource: 'Source&nbsp;: <cite><a href="https://www.methodes-naturelles.fr/" target="_blank" rel="noopener">methodes-naturelles.fr</a></cite>',
 		quoteUrl: 'https://www.methodes-naturelles.fr/',
@@ -72,7 +83,6 @@ export const home = {
 		},
 	},
 	billings: {
-		eyebrow: 'Histoire',
 		title: 'John et Evelyn Billings, les médecins qui ont appris à lire la glaire',
 		lead: 'À Melbourne, en Australie, un couple de médecins, John et Evelyn Billings, a profondément changé la manière de suivre le cycle. Leurs travaux ont fait passer ce suivi du calcul des dates à la lecture des signes du corps.',
 		timeline: [
@@ -102,12 +112,23 @@ export const home = {
 		},
 	},
 	faq: {
-		title: 'Questions fréquentes',
+		title: 'Questions',
+		fullTitle: 'Questions fréquentes',
+		search: 'Chercher dans les questions',
+		placeholder: 'Chercher, par exemple «\u00a0export\u00a0»',
+		themesLabel: 'Thèmes',
+		themes: { app: 'L’application', data: 'Compte et données', methods: 'Les méthodes', open: 'Open source et IA' },
+		count: { one: '1 question', many: '{count} questions' },
+		found: { one: 'Une question trouvée', many: '{count} questions trouvées', none: 'Aucune question trouvée. Essayez un autre mot, ou choisissez un thème.' },
 		lead: 'Retrouvez ici les réponses aux questions les plus courantes. Pour aller plus loin, nos <a href="{terms}">conditions d’utilisation</a> détaillent le fonctionnement de l’application et la protection de vos données.',
 		warning: '<strong>Avertissement.</strong> moncycle.app est un outil de notation. Ce n’est ni un dispositif médical, ni un moyen de contraception&nbsp;; il ne remplace ni la formation à une méthode de régulation naturelle des naissances, ni l’avis d’un professionnel de santé. Pour toute question relative à votre fertilité ou aux règles de la méthode, adressez-vous à votre moniteur ou à votre instructrice&nbsp;; pour toute question médicale, consultez un professionnel de santé.',
 	},
 	support: {
-		title: 'Soutenir moncycle.app',
+		title: 'Libre, grâce à vos dons',
+		lead: 'moncycle.app vit sans abonnement ni publicité. Son fonctionnement repose entièrement sur vos dons.',
+		items: ['les serveurs et les e-mails, chez OVH', 'la sécurité et les corrections', 'les évolutions, année après année'],
+		payment: `Paiement sécurisé via HelloAsso, au profit de l’association ${publisherLink}.`,
+		about: 'Soutenir moncycle.app',
 		intro: 'moncycle.app est gratuite&nbsp;: ni abonnement, ni publicité, ni revente de données. Son fonctionnement repose entièrement sur vos dons.',
 		details: `Ces dons financent les serveurs et l’envoi des e-mails chez OVH, le nom de domaine, ainsi que le temps nécessaire pour corriger, sécuriser et faire évoluer l’application au fil des années. Ils sont versés à ${publisherLink}, l’association qui porte le projet.`,
 		button: 'Faire un don',
@@ -116,13 +137,6 @@ export const home = {
 	tech: {
 		title: 'Informations techniques',
 		lead: 'moncycle.app est un logiciel open source&nbsp;: une application web en HTML, CSS et JavaScript, sans étape de compilation, et une API HTTP en PHP reposant sur une base de données MariaDB.',
-	},
-	news: {
-		title: 'Actualités',
-		lead: `Toutes les actualités de moncycle.app et de l’association sont publiées sur le site de ${publisherLink}, avec un flux RSS pour les suivre.`,
-		all: 'Toutes les actualités',
-		allUrl: 'https://tech4fertility.org/fr/actualites/',
-		button: 'Lire la suite',
 	},
 	terms: {
 		title: 'Conditions d’utilisation et confidentialité',
@@ -138,5 +152,27 @@ export const home = {
 		// {terms} is replaced by the link to the terms of use of the page language
 		more: 'Nous vous invitons à lire les <a href="{terms}">conditions d’utilisation et la politique de confidentialité complètes</a> (version&nbsp;2.0, en vigueur à compter du 1<sup>er</sup>&nbsp;novembre&nbsp;2026) avant de créer un compte.',
 		alsoAvailable: 'Elles sont également disponibles&nbsp;:',
+	},
+	cycles: {
+		// {cycles} and {accounts}: live figures, with the fallback values of features.figures
+		title: '{cycles} cycles déjà notés',
+		text: 'Par {accounts} comptes, sans publicité ni prédiction. Le code est open source et les données sont hébergées en France par OVH.',
+		mini: 'Cycle du {start} au {end} de <b>{count}</b> jours',
+		miniLabel: 'Deux cycles d’exemple dans la vue mini',
+	},
+	more: { title: 'Pour aller plus loin' },
+	// Title and preview of the folded blocks
+	folds: {
+		how: { title: 'Le fonctionnement, étape par étape', preview: 'Du compte au tableau, en quatre étapes' },
+		features: { title: 'Toutes les fonctionnalités', preview: 'Saisie, exports, appareils, données' },
+		screenshots: { title: 'Toutes les captures d’écran', preview: 'Dix écrans de l’application' },
+		demo: { title: 'À propos des comptes de démonstration', preview: 'Comment les utiliser' },
+		methods: { title: 'Comprendre ces méthodes', preview: 'Définition et compatibilité' },
+		donations: { title: 'À quoi servent les dons', preview: 'Serveurs, e-mails, maintenance' },
+		install: { title: 'Installer l’application', preview: 'Sur iPhone et sur Android' },
+		billings: { title: 'L’histoire de John et Evelyn Billings', preview: 'De 1953 à la publication dans The Lancet' },
+		tech: { title: 'Informations techniques', preview: 'Code, API, Docker, YunoHost' },
+		terms: { title: 'Conditions et avertissement', preview: 'Ce qu’il faut savoir avant de commencer' },
+		about: { title: 'À propos de moncycle.app', preview: 'L’application et l’association' },
 	},
 };

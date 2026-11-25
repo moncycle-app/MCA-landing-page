@@ -1,0 +1,22 @@
+@layer sections {
+	/* Key figures and mini view ----------------------------------------- */
+	.cycles-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+	.cycles-text { max-width: 30rem; margin-top: 1.2rem; font-size: 1.15rem; }
+	.figure { white-space: nowrap; }
+
+	.mini-title { margin-bottom: 0.2rem; color: var(--muted); }
+	.mini-title b { color: var(--accent-green); font-weight: 800; }
+	.mini { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 1.6rem; }
+	.mini li { width: calc((100% - 48px) / 25); min-width: 1.1rem; text-align: center; }
+	.mini .cycle-stamp { width: 100%; height: auto; aspect-ratio: 1; border-radius: 22%; font-size: 0.85rem; }
+	.mini em { display: block; height: 1.35rem; color: var(--marker); font-size: 0.72rem; font-style: normal; font-weight: 700; line-height: 1.35rem; }
+
+	.figures { grid-template-columns: repeat(3, auto); justify-content: start; }
+	.figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+	.figures dt { color: var(--muted); }
+	.figures dd { color: var(--accent); font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+
+	@media (max-width: 52rem) {
+		.cycles-grid, .figures { grid-template-columns: minmax(0, 1fr); }
+	}
+}

@@ -7,7 +7,7 @@ export const llms = (site: string): string => `# moncycle.app
 Key facts (reference: the terms of service, version 2.0, in effect from 1 November 2026):
 
 - Free, with no subscription, no advertising and no tracking. The data is never sold. The application is funded by donations.
-- Methods: Billings (CBF) and FertilityCare are 100% compatible. Symptothermal methods (Cyclamen, SensiPlan, Méthode M) are partly compatible, because temperature curves are only partly supported.
+- Methods: Billings (CBF) and FertilityCare are compatible. Symptothermal methods (Cyclamen, SensiPlan, Méthode M) are partly compatible, because temperature curves are only partly supported.
 - Web application (not on the App Store or Google Play): it can be added to the home screen of an iPhone or an Android device. Tech 4 Fertility is preparing iOS and Android apps.
 - PDF, CSV and NFP export; automatic email delivery of each completed cycle (off by default), to up to 5 notification addresses; sync across devices; dark mode; two-factor authentication (TOTP).
 - Data hosted in France at OVH, no transfer outside the European Union, GDPR compliance.
@@ -21,11 +21,11 @@ Key facts (reference: the terms of service, version 2.0, in effect from 1 Novemb
 - [Home](${site}en/): full presentation, on a single page.
 - [How it works](${site}en/#how): account creation, evening entry, chart, export; installation on a phone.
 - [Features](${site}en/#features)
-- [Demo and screenshots](${site}en/#demo)
+- [Screenshots](${site}en/#screenshots)
+- [Demo](${site}en/#demo)
 - [Natural family planning methods](${site}en/#methods): compatibility of the application with each method.
 - [John and Evelyn Billings](${site}en/#billings): history of the Billings method, with the 1972 Lancet article and the sources.
 - [Frequently asked questions](${site}en/#faq)
-- [News](${site}en/#news)
 
 ## Terms of service
 

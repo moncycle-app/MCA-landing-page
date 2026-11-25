@@ -7,7 +7,7 @@ export const llms = (site: string): string => `# moncycle.app
 Faits à retenir (référence : les conditions d’utilisation, version 2.0, en vigueur à compter du 1er novembre 2026) :
 
 - Gratuite, sans abonnement, sans publicité ni pistage ; les données ne sont jamais vendues. L’application est financée par les dons.
-- Méthodes : Billings (CBF) et FertilityCare compatibles à 100 % ; méthodes symptothermiques (Cyclamen, SensiPlan, méthode M) partiellement compatibles, car les courbes de température ne sont prises en charge qu’en partie.
+- Méthodes : Billings (CBF) et FertilityCare compatibles ; méthodes symptothermiques (Cyclamen, SensiPlan, méthode M) partiellement compatibles, car les courbes de température ne sont prises en charge qu’en partie.
 - Application web (absente de l’App Store et de Google Play) : elle s’ajoute à l’écran d’accueil d’un iPhone ou d’un appareil Android. Des applications iOS et Android sont en préparation chez Tech 4 Fertility.
 - Export PDF, CSV et NFP ; envoi automatique par e-mail de chaque cycle terminé (option désactivée par défaut), jusqu’à 5 adresses de notification ; synchronisation entre appareils ; mode sombre ; double authentification (TOTP).
 - Données hébergées en France chez OVH, aucun transfert hors de l’Union européenne, conformité RGPD.
@@ -21,11 +21,11 @@ Faits à retenir (référence : les conditions d’utilisation, version 2.0, en 
 - [Accueil](${site}fr/) : présentation complète, sur une seule page.
 - [Fonctionnement](${site}fr/#how) : création du compte, saisie du soir, tableau, export ; installation sur téléphone.
 - [Fonctionnalités](${site}fr/#features)
-- [Démonstration et captures d’écran](${site}fr/#demo)
+- [Captures d’écran](${site}fr/#screenshots)
+- [Démonstration](${site}fr/#demo)
 - [Les méthodes de régulation naturelle des naissances](${site}fr/#methods) : compatibilité de l’application avec chaque méthode.
 - [John et Evelyn Billings](${site}fr/#billings) : histoire de la méthode Billings, avec l’article du Lancet de 1972 et les sources.
 - [Questions fréquentes](${site}fr/#faq)
-- [Actualités](${site}fr/#news)
 
 ## Conditions d’utilisation
 

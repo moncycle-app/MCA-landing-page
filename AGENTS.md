@@ -47,18 +47,22 @@ scripts/test-og.mjs        Checks the link preview tags and images of every page
 src/
   assets/
     fonts/                 Montserrat variable font (loaded through the Astro Fonts API)
-    images/                Drawings, install screenshots, badge, e-mail image
+    images/                Drawing of the couple (watermarked, see "The drawing"), install screenshots, e-mail image
     og/                    preview-<lang>.jpg, the link preview card of each language (see "Link previews")
     screenshots/           capture1…10.png, the app screenshots of the gallery
-  components/              One component per section of the home page (each takes a `lang` prop), plus Icon,
-                           IconSprite, EmailLink, LanguageSwitcher, LanguageBanner, SocialMeta (link preview tags)
-  data/                    Language-independent data: icons, site constants and URLs, screenshots (images), structured data,
-                           og.ts (link preview images)
+  components/              Sections of the home page: Header, Hero, NewsBanner, Table, Demo, Cycles, Methods, Faq, Support,
+                           More, Footer (each takes a `lang` prop). Folded blocks: HowItWorks, Features, Gallery (in
+                           Table), Donations, Install, Billings, Tech, Terms, About (in More), all built on Fold.
+                           Also CycleTable + CycleRow (interactive table), Couple (drawing and rising squares),
+                           DemoAccounts, Icon, IconSprite, EmailLink, LanguageSwitcher, LanguageBanner, SocialMeta
+  data/                    Language-independent data: icons, emojis, site constants and URLs, screenshots (images), example
+                           cycles, FAQ themes, structured data, og.ts (link preview images)
   i18n/                    Everything that exists once per language (see "Languages" below)
     config.ts              THE list of languages, default/international languages, path helpers
     index.ts               Registry: getMessages(lang), getTerms(lang)
     types.ts               Shapes of the per-language content
-    <lang>/                ui.ts home.ts faq.ts features.ts methods.ts tech.ts screenshots.ts legal.ts llms.ts
+    <lang>/                ui.ts home.ts table.ts faq.ts features.ts methods.ts tech.ts screenshots.ts legal.ts
+                           llms.ts
                            publisher.ts (Tech 4 Fertility site URL and link in that language)
                            index.ts (assembles them) and Terms.astro (text of the terms of use)
   layouts/
@@ -76,9 +80,9 @@ src/
   styles/
     global.css             Imports the files below, in this order
     layers.css             Declares the cascade layers: tokens, base, components, sections
-    tokens.css base.css components.css  sections/*.css   One file per page section
-    legal.css              Stylesheet of the terms of use
-  utils/html-text.ts       HTML fragment → plain text (used for the FAQ JSON-LD)
+    tokens.css base.css components.css fold.css  sections/*.css   One file per page section
+    legal.css              Stylesheet of the terms of use (imports tokens.css)
+  utils/                   html-text.ts (HTML fragment → plain text, for the FAQ JSON-LD), dates.ts
 ```
 
 ## Languages
@@ -94,7 +98,8 @@ use `langs`, `otherLangs()`, `homePath()`, `legalPath()` and `alternates()`.
   In French use `&nbsp;` before `?`, `:`, `;` and `%`, as the typography requires.
 - A component takes `lang` and reads `getMessages(lang)`. Markup is shared; text never lives in a component.
 - `ui.ts`: head/meta, header, footer, banners, gallery, 404, selector, structured-data texts.
-  `home.ts`: the text of each section. `faq.ts`, `features.ts`, `methods.ts`, `tech.ts`: the lists.
+  `home.ts`: the text of each section, and the title and preview of each folded block (`folds`).
+  `table.ts`: the interactive table. `faq.ts`, `features.ts`, `methods.ts`, `tech.ts`: the lists.
   `screenshots.ts`: alt text and caption of each screenshot (images are in `src/data/screenshots.ts`).
   `legal.ts` + `Terms.astro`: terms of use. `llms.ts`: the llms summary.
 - The FAQ page and the `FAQPage` JSON-LD are generated from the same `faq.ts`, so they cannot drift.
@@ -118,11 +123,14 @@ Every new string must exist in every language.
 
 - `screenshots.ts`: the gallery images (ids, order, `wide`). Add the PNG to `src/assets/screenshots/` first, then
   the alt text and caption in each `src/i18n/<lang>/screenshots.ts`.
-- `icons.ts`: the SVG icons. Use `<Icon name="…" />`; the sprite is emitted once by `IconSprite.astro`.
-- `site.ts`: external URLs (`urls`), remote JSON endpoints (`endpoints`), `homeLastmod`, `figuresDate`.
+- `icons.ts`: the few SVG icons (logo, lightbox controls). Use `<Icon name="…" />`; the sprite is emitted once by `IconSprite.astro`.
+- `emojis.ts`: the emojis, part of the identity of the application. Always decorative (`aria-hidden`), never in the CSS.
+- `example-cycles.ts`: the example cycles of the interactive table and of the mini view; the words are in `table.ts`.
+- `faq.ts`: the themes (the theme of a question is a field of `i18n/<lang>/faq.ts`) and the bullets of the lists.
+- `site.ts`: external URLs (`urls`; `urls.donate` is used by every donation link), remote JSON endpoints (`endpoints`), `homeLastmod`, `figuresDate`.
 - `structured-data.ts`: schema.org JSON-LD (organisation, website, page, application, FAQ), per language.
 
-Sections without repeated items (hero, steps, Billings history, terms summary…) are plain markup in their
+Sections without repeated items (hero, Billings history, terms summary…) are plain markup in their
 component, with their text in `home.ts`.
 
 ## Images
@@ -130,6 +138,21 @@ component, with their text in `home.ts`.
 - Put images in `src/assets/` and render them with `<Picture>` / `<Image>` from `astro:assets`: Astro generates the
   WebP and responsive sizes, and fingerprints the files. Do not hand-make `-360.webp` style variants.
 - `public/` is only for files whose URL must not change (favicons, `CNAME`, video).
+
+## The drawing
+
+The couple was drawn by by.bm. Only the watermarked version (`src/assets/images/couple-hero.png`) may be in the
+repository or on the site; the original is never versioned nor sent to any service. Keep the watermark readable in the
+smallest generated size (`widths` in `Couple.astro`). The logo squares rise from the phone (85.3 % / 38.3 % of the drawing).
+
+## Folded blocks
+
+The page is short; the rest of the text is folded, but always in the static HTML (search engines, no JavaScript).
+
+- Use `Fold` (native `<details>`, closed by default): tone, emoji, title, preview; the content has its own full-width
+  layout and real headings (`h4`), and does not start by repeating the title.
+- `scripts/folds.ts` opens every parent of the target of a link, and everything when printing.
+- The questions are exclusive (`<details name="faq">`); `scripts/faq.ts` adds the themes and the search.
 
 ## Link previews
 
@@ -146,8 +169,6 @@ What a link to the site looks like when shared (WhatsApp, iMessage, Signal, Face
   the card of its language. Social titles stay around 44 to 60 characters (`socialTitle` in `ui.ts` and
   `legal.ts`), descriptions 155 at most.
 - `npm run test:og` (part of `npm run build`) fails if a page breaks one of these rules.
-- The e-mail address never appears in clear text in the HTML: use `EmailLink` (an image, replaced by a
-  `mailto:` link by `scripts/email.ts`).
 
 ## Styles and scripts
 
@@ -156,6 +177,13 @@ What a link to the site looks like when shared (WhatsApp, iMessage, Signal, Face
   (light and dark themes). No text lives in the CSS.
 - Scripts enhance markup that already works without JavaScript (`<html>` gets the `js` class from an inline
   script in `BaseLayout`). Keep it that way. No text lives in the scripts.
+- Palette: sage areas, and five tones (`tone-green|yellow|blue|grey|red`), each with a tint and an accent. Titles inside
+  a tinted block are a shade of the accent of that block (`--title`, `--term`). WCAG AA in both themes, for every pair.
+  No cards, shadows, gradients, background textures, small labels above titles, nor monospace type.
+- The interactive table copies the one of the application: its own darker tints in dark mode, rows in the system font.
+  The full example cycle is in the HTML; the script only takes back its last days. Nothing is stored or interpreted.
+- The e-mail address never appears in clear text in the HTML: use `EmailLink` (an image, replaced by a
+  `mailto:` link by `scripts/email.ts`).
 - Keep accessibility: `aria-*` attributes, visible focus styles, `prefers-reduced-motion` support.
 
 ## Build output
@@ -165,7 +193,7 @@ What a link to the site looks like when shared (WhatsApp, iMessage, Signal, Face
   Keep these URLs, they are public and listed in the sitemap.
 - SEO is part of the design and the HTML must stay complete without JavaScript: every page is static, with its own
   canonical, `hreflang` alternates (all languages + `x-default` → `/`), `og:locale` and JSON-LD in its language.
-  Only the news, the live key figures (static fallback in the HTML) and the e-mail address are filled in by scripts.
+  Only the news banner (hidden when the news is older than 30 days), the live key figures (static fallback in the HTML) and the e-mail address are filled in by scripts.
 - GitHub Pages cannot send redirects, hence `/` is a real selector page. An inline script in `pages/index.astro`
   forwards the visitor (`location.replace`) to the language they chose earlier, or else to the main language of the
   browser when the site has it; other languages, crawlers and visitors without JavaScript see the selector. The

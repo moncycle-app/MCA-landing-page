@@ -39,21 +39,23 @@ const homes = Object.fromEntries(langs.map((code) => [code, homePath(code)]));
 		})();
 	</script>
 
-	<main class="selector container">
-		<p class="selector-brand brand">
-			<Icon name="logo" />
-			<span class="wordmark">mon<b>cycle</b>.app</span>
-		</p>
-		<ul class="selector-list">
-			{langs.map((code) => {
-				const block = getMessages(code).ui.selector;
-				return (
-					<li lang={locales[code].htmlLang}>
-						<p>{block.text}</p>
-						<a class="button button-primary" href={homePath(code)} hreflang={locales[code].htmlLang} data-lang-choice={code}>{block.cta}</a>
-					</li>
-				);
-			})}
-		</ul>
+	<main class="selector sage">
+		<div class="container">
+			<p class="selector-brand brand">
+				<Icon name="logo" />
+				<span class="wordmark">mon<b>cycle</b>.app</span>
+			</p>
+			<ul class="selector-list">
+				{langs.map((code) => {
+					const block = getMessages(code).ui.selector;
+					return (
+						<li lang={locales[code].htmlLang}>
+							<p>{block.text}</p>
+							<a class="button" href={homePath(code)} hreflang={locales[code].htmlLang} data-lang-choice={code}>{block.cta}</a>
+						</li>
+					);
+				})}
+			</ul>
+		</div>
 	</main>
 </BaseLayout>

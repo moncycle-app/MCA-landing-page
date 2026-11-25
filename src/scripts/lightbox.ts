@@ -2,7 +2,7 @@
 // Without JavaScript, the links still lead to the full-size images.
 export function initLightbox(root: HTMLElement): void {
 	const dialog = root.querySelector<HTMLDialogElement>('.lightbox');
-	const links = [...root.querySelectorAll<HTMLAnchorElement>('.gallery-track a')];
+	const links = [...root.querySelectorAll<HTMLAnchorElement>('.gallery a')];
 	if (!dialog || !links.length || typeof dialog.showModal !== 'function') return;
 
 	const image = dialog.querySelector('img');

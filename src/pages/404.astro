@@ -11,7 +11,7 @@ const { notFound } = getMessages(internationalLang).ui;
 ---
 <BaseLayout lang={internationalLang} title={notFound.title} description={notFound.description} skipLink={false} noindex>
 	<main id="main" class="not-found section">
-		<div class="container prose">
+		<div class="container">
 			<h1 class="not-found-code">404</h1>
 			{langs.map((code) => {
 				const text = getMessages(code).ui.notFound;
