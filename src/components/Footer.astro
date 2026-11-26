@@ -21,7 +21,7 @@ const external = { target: '_blank', rel: 'noopener' };
 ---
 <footer class="site-footer">
 	<div class="container">
-		<div class="footer-columns">
+		<div class="footer-top">
 			<div class="footer-brand">
 				<a class="brand" href={`${anchors}#top`} aria-label="moncycle.app">
 					<Icon name="logo" />
@@ -29,6 +29,12 @@ const external = { target: '_blank', rel: 'noopener' };
 				</a>
 				<p set:html={footer.about} />
 			</div>
+			<div class="footer-contact">
+				<h2>{footer.contact.title}</h2>
+				<EmailLink alt={footer.contact.emailAlt} width={166} />
+			</div>
+		</div>
+		<div class="footer-columns">
 			<div>
 				<h2>{footer.app.title}</h2>
 				<ul>
@@ -44,11 +50,12 @@ const external = { target: '_blank', rel: 'noopener' };
 				<ul>
 					{footer.help.links.map(({ label, href }) => <li><a href={href} {...external}>{label}</a></li>)}
 				</ul>
+			</div>
+			<div>
 				<h2>{footer.organization.title}</h2>
 				<ul>
 					<li><a href={urls.tech4fertility} {...external}>tech4fertility.org</a></li>
 					<li><a href={urls.donate} {...external}>{footer.organization.donate}</a></li>
-					<li class="footer-contact"><span>{footer.contact.title}</span> <EmailLink alt={footer.contact.emailAlt} width={166} /></li>
 				</ul>
 			</div>
 			<div>
@@ -62,7 +69,6 @@ const external = { target: '_blank', rel: 'noopener' };
 				</ul>
 			</div>
 		</div>
-		<p class="footer-warning" set:html={home.faq.warning} />
 		<div class="footer-bottom">
 			<a href={legalPath(lang)}>{footer.terms}</a>
 			<p set:html={footer.credits} />

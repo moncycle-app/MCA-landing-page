@@ -41,16 +41,19 @@ const structuredData = [siteGraph(Astro.site!, lang, screenshots[0].image.src), 
 	<LanguageBanner lang={lang} />
 	<Header lang={lang} />
 
-	<main id="main">
+	<!-- Layered scroll (styles/sections/scroll.css): the cover slides over the hero, then uncovers the footer -->
+	<main id="main" class="layered">
 		<Hero lang={lang} />
-		<NewsBanner lang={lang} />
-		<Table lang={lang} />
-		<Demo lang={lang} />
-		<Cycles lang={lang} />
-		<Methods lang={lang} />
-		<Faq lang={lang} />
-		<Support lang={lang} />
-		<More lang={lang} />
+		<div class="cover">
+			<NewsBanner lang={lang} />
+			<Table lang={lang} />
+			<Demo lang={lang} />
+			<Cycles lang={lang} />
+			<Methods lang={lang} />
+			<Faq lang={lang} />
+			<Support lang={lang} />
+			<More lang={lang} />
+		</div>
 	</main>
 
 	<Footer lang={lang} />

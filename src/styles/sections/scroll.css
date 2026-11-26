@@ -1,0 +1,71 @@
+@layer sections {
+	/* Layered scroll of the home page, CSS only -------------------------------------------------------
+	** The header stays at the top. The hero stays still under it while the cover (every section after
+	** the hero, opaque) slides over it; at the end the cover slides off the footer, which waits underneath.
+	** Stacking: header (3) > main (1: hero, then the cover painted over it) > footer (auto, below main).
+	** The hero and the footer may be taller than the screen (phones): each is read whole before it stays still.
+	** Print keeps the normal flow. */
+	@media screen {
+		html:has(.layered) { scroll-padding-top: calc(var(--header-height) + var(--space-4)); }
+
+		.site-header { position: sticky; top: 0; z-index: 3; }
+
+		.layered { position: relative; z-index: 1; }
+		.layered .hero { position: relative; }
+		.layered .cover { position: relative; background: var(--bg); }
+
+		/* A focused link must not hide under the cover, nor a footer link under main: lift the box */
+		.layered .hero:focus-within { z-index: 2; }
+		.layered + .site-footer:focus-within { z-index: 2; }
+	}
+
+	/* Hero ----------------------------------------------------------------------------------------------
+	** Scroll-driven: the hero scrolls normally until its bottom reaches the bottom of the screen (at once
+	** when it is shorter than the screen), then a translation cancels the scroll until it is covered.
+	** The exit range lasts min(hero height, screen − header) of scroll: the translation is that distance. */
+	@supports (animation-timeline: view()) {
+		@media screen {
+			.layered .hero {
+				view-timeline: --hero block;
+				view-timeline-inset: var(--header-height) 0;
+				animation: hero-stay linear both;
+				animation-timeline: --hero;
+				animation-range: exit 0% exit 100%;
+			}
+		}
+
+		@keyframes hero-stay {
+			to { translate: 0 min(100%, 100svh - var(--header-height)); }
+		}
+	}
+
+	/* Without scroll-driven animations: sticky, only where the hero fits under the header (thresholds
+	** measured with the longest language: header + hero ≤ 38rem from 52rem wide, ≤ 48rem from 37.5rem wide) */
+	@supports not (animation-timeline: view()) {
+		@media screen and (min-width: 52.01rem) and (min-height: 40rem), screen and (min-width: 37.5rem) and (min-height: 52rem) {
+			.layered .hero { position: sticky; top: var(--header-height); }
+		}
+	}
+
+	/* Footer --------------------------------------------------------------------------------------------
+	** Footer heights measured with the longest language: ≤ 40rem from 64rem wide, ≤ 47rem from 52rem wide,
+	** more than 70rem on a phone. */
+
+	/* It fits on the screen: it waits at the bottom, under main, and is uncovered from its bottom up */
+	@media screen and (min-width: 64rem) and (min-height: 40rem), screen and (min-width: 52.01rem) and (min-height: 47rem) {
+		.layered + .site-footer { position: sticky; bottom: 0; }
+	}
+
+	/* It is taller than the screen: it starts under the last screen of main and waits below the header,
+	** so the cover uncovers it from its top; once the cover is gone it scrolls on. The block after it gives
+	** back the overlap, so the page keeps its length and the sticky footer room to stay. */
+	@media screen and (max-width: 52rem), screen and (max-width: 63.99rem) and (max-height: 46.99rem), screen and (max-height: 39.99rem) {
+		.layered + .site-footer {
+			position: sticky;
+			top: var(--header-height);
+			margin-top: calc(var(--header-height) - 100svh);
+		}
+
+		body:has(> .layered)::after { content: ''; display: block; height: calc(100svh - var(--header-height)); }
+	}
+}

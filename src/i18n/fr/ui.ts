@@ -67,7 +67,7 @@ export const ui = {
 		contact: { title: 'Nous contacter', emailAlt: 'Adresse e-mail de contact (image)' },
 		technical: { title: 'Technique', source: 'Code source', api: 'API', docker: 'Docker', yunohost: 'YunoHost', status: 'État du service' },
 		terms: 'Conditions d’utilisation',
-		credits: 'Dessin&nbsp;: <a href="https://by-bm.fr" target="_blank" rel="noopener">by.bm</a>. Hébergement&nbsp;: OVH, en France. Surveillance&nbsp;: updown.io.',
+		credits: 'Dessin&nbsp;: <a href="https://by-bm.fr" target="_blank" rel="noopener">by.bm</a>.',
 	},
 	gallery: {
 		lightbox: 'Capture d’écran agrandie',

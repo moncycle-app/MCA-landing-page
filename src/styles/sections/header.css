@@ -4,7 +4,7 @@
 		display: flex;
 		align-items: center;
 		gap: 1.6rem;
-		padding-block: 1.1rem;
+		height: var(--header-height);
 	}
 
 	.header-inner .brand { margin-right: auto; }

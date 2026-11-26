@@ -69,6 +69,7 @@
 		--container: 74rem;
 		--prose: 42rem;
 		--tap: 2.75rem;             /* 44px touch targets */
+		--header-height: 3.75rem;     /* the header stays at the top: the hero sticks below it, anchors scroll below it */
 		--ease: cubic-bezier(0.2, 1.6, 0.4, 1);
 	}
 

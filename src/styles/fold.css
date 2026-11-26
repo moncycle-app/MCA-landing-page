@@ -35,7 +35,8 @@
 		line-height: 1.25;
 	}
 
-	.fold-preview { color: var(--muted); font-size: 0.95rem; text-align: right; }
+	.fold-preview { color: color-mix(in srgb, var(--accent) 35%, var(--text)); font-size: 0.95rem; text-align: right; }
+	.sage .fold-preview { color: var(--muted); }
 
 	/* Plus sign, turned into a cross when open */
 	.fold > summary::after {

@@ -175,6 +175,12 @@ What a link to the site looks like when shared (WhatsApp, iMessage, Signal, Face
 - CSS is plain, in cascade layers (`tokens`, `base`, `components`, `sections`); the order of the imports in
   `global.css` is part of the cascade. Colors only through the CSS variables defined in `tokens.css`
   (light and dark themes). No text lives in the CSS.
+- Layered scroll of the home page (`sections/scroll.css`, CSS only): the header stays at the top, the hero sticks
+  below it and `.cover` (every section after the hero, opaque) slides over it, then off the footer, which sticks at
+  the bottom underneath `main.layered`. The hero stays still through a scroll-driven animation once its bottom is
+  on screen (sticky fallback where unsupported). A footer taller than the screen (phones) starts under the last screen of
+  the cover and is uncovered from its top. The footer variants follow measured height thresholds (in the file;
+  re-measure if its content grows). `--header-height` sets the header.
 - Scripts enhance markup that already works without JavaScript (`<html>` gets the `js` class from an inline
   script in `BaseLayout`). Keep it that way. No text lives in the scripts.
 - Palette: sage areas, and five tones (`tone-green|yellow|blue|grey|red`), each with a tint and an accent. Titles inside
