@@ -5,6 +5,8 @@ export const emojis = {
 	features: '🧰',
 	screenshots: '📸',
 	methods: '🌱',
+	compatible: '✅',
+	partial: '🟡',
 	interpretation: '🧭',
 	notebook: '📓',
 	lock: '🔐',

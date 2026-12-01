@@ -5,7 +5,7 @@ import { publisherLink } from './publisher';
 export const home = {
 	hero: {
 		title: 'Votre carnet de suivi de cycles, simple et libre',
-		tagline: 'Pour suivre une méthode de régulation naturelle des naissances, Billings ou FertilityCare, sur téléphone et ordinateur.',
+		tagline: 'Pour suivre une méthode de régulation naturelle des naissances, Centre Billings France ou FertilityCare, sur téléphone et ordinateur.',
 		primary: 'Créer mon compte',
 		secondary: 'Essayer la démo',
 		coupleAlt: 'Dessin d’un jeune couple. L’homme pose la main sur l’épaule de la femme, qui tient son téléphone et se tourne vers lui en souriant.',
@@ -56,9 +56,9 @@ export const home = {
 	methods: {
 		title: 'Votre méthode, sa notation',
 		summary: [
-			{ name: 'Méthode du Centre Billings France', badge: 'Compatible' },
-			{ name: 'FertilityCare', badge: 'Compatible' },
-			{ name: 'Cyclamen, SensiPlan, Méthode M', badge: 'Partiellement compatible' },
+			{ name: 'Méthode du Centre Billings France', badge: 'Compatible', level: 'full' },
+			{ name: 'FertilityCare', badge: 'Compatible', level: 'full' },
+			{ name: 'Cyclamen, SensiPlan, Méthode M', badge: 'Partiellement compatible', level: 'partial' },
 		],
 		interpretation: 'moncycle.app ne fait pas de prédiction et ne vérifie pas que vous respectez les règles de la méthode. Comme le carnet papier, c’est un support, qui ne remplace pas votre moniteur ou votre instructrice. Si vous découvrez les méthodes de régulation naturelle des naissances, ou si une règle soulève une question, adressez-vous à un moniteur ou à une instructrice de l’association qui enseigne la méthode que vous suivez.',
 	},

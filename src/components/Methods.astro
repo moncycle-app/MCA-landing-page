@@ -16,7 +16,12 @@ const { methods, folds } = home;
 	<div class="container">
 		<h2 id="methods-title">{methods.title}</h2>
 		<ul class="methods-summary">
-			{methods.summary.map(({ name, badge }) => <li><b>{name}</b> <span>{badge}</span></li>)}
+			{methods.summary.map(({ name, badge, level }) => (
+				<li>
+					<b>{name}</b>
+					<span class:list={['badge', level === 'full' ? 'tone-green' : 'tone-yellow']}><span aria-hidden="true">{level === 'full' ? emojis.compatible : emojis.partial}</span> {badge}</span>
+				</li>
+			))}
 		</ul>
 		<div class="folds">
 			<Fold id="interpretation" tone="red" emoji={emojis.interpretation} {...folds.interpretation}>

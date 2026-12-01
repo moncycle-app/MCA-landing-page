@@ -56,9 +56,9 @@ export const home = {
 	methods: {
 		title: 'Your method, its notation',
 		summary: [
-			{ name: 'Centre Billings France method', badge: 'Compatible' },
-			{ name: 'FertilityCare', badge: 'Compatible' },
-			{ name: 'Cyclamen, SensiPlan, Méthode M', badge: 'Partly compatible' },
+			{ name: 'Centre Billings France method', badge: 'Compatible', level: 'full' },
+			{ name: 'FertilityCare', badge: 'Compatible', level: 'full' },
+			{ name: 'Cyclamen, SensiPlan, Méthode M', badge: 'Partly compatible', level: 'partial' },
 		],
 		interpretation: 'moncycle.app does not try to make predictions or to check that you follow the rules of the method. It does not replace your teacher or instructor. It is a digital aid, just like the paper notebook. If you are new to natural family planning, or if you have a question about a rule, contact a teacher or instructor from the association that teaches your method.',
 	},
