@@ -8,16 +8,16 @@ interface Props {
 	lang: Lang;
 }
 
-const { billings, folds } = getMessages(Astro.props.lang).home;
-const { reference, turningPoint } = billings;
+const { history, folds } = getMessages(Astro.props.lang).home;
+const { reference, turningPoint } = history;
 ---
-<Fold id="billings" tone="yellow" emoji={emojis.history} {...folds.billings}>
-	<h4 class="fold-title">{billings.title}</h4>
-	<p class="lead" set:html={billings.lead} />
+<Fold id="history" tone="yellow" emoji={emojis.history} {...folds.history}>
+	<h4 class="fold-title">{history.title}</h4>
+	<p class="lead" set:html={history.lead} />
 	<ol class="timeline">
-		{billings.timeline.map(({ datetime, label, text }) => (
+		{history.timeline.map(({ datetime, label, text }) => (
 			<li>
-				<time datetime={datetime}>{label}</time>
+				{datetime ? <time class="timeline-date" datetime={datetime}>{label}</time> : <span class="timeline-date">{label}</span>}
 				<p set:html={text} />
 			</li>
 		))}

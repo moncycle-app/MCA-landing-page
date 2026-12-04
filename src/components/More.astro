@@ -1,5 +1,5 @@
 ---
-import Billings from './Billings.astro';
+import History from './History.astro';
 import Install from './Install.astro';
 import Tech from './Tech.astro';
 import Terms from './Terms.astro';
@@ -19,7 +19,7 @@ const { more } = getMessages(lang).home;
 		<h2 id="more-title">{more.title}</h2>
 		<div class="folds">
 			<Install lang={lang} />
-			<Billings lang={lang} />
+			<History lang={lang} />
 			<Tech lang={lang} />
 			<Terms lang={lang} />
 		</div>

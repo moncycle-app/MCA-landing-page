@@ -1,6 +1,7 @@
 import { urls } from '../../data/site';
 import type { FaqEntry } from '../types';
 import { publisherLink } from './publisher';
+import { disclaimer } from './ui';
 
 // Frequently asked questions. The visible FAQ and the FAQPage JSON-LD are both generated from this list.
 // Grouped by theme, in display order.
@@ -10,7 +11,7 @@ export const faq: FaqEntry[] = [
 		theme: 'app',
 		question: `What is moncycle.app?`,
 		answer: [
-			`<p>moncycle.app is a cycle charting notebook designed for two natural family planning methods, the Centre Billings France method and FertilityCare, with or without temperature. You enter your observations. The application presents them as a chart and lets you export them. This free web application works on both phones and computers.</p>`,
+			`<p>moncycle.app is a cycle charting notebook designed for natural family planning methods, cervical mucus (such as FertilityCare) or symptothermal. You enter your observations. The application presents them as a chart and lets you export them. This free web application works on both phones and computers.</p>`,
 			`<p>It is a wellness tool. It is not a medical device, a method of contraception or a diagnostic tool.</p>`,
 		],
 	},
@@ -92,7 +93,7 @@ export const faq: FaqEntry[] = [
 		question: `What is a natural family planning method? Is it the same as the Ogino method?`,
 		answer: [
 			`<p>No, although they are often confused. The Ogino method, also called the calendar or rhythm method, works out the fertile days from the length of previous cycles. Observation methods rely day by day on the signs of the current cycle, that is, changes in cervical mucus and, for some methods, the waking temperature. They predict nothing.</p>`,
-			`<p>moncycle.app is designed for this second type of method. To learn more, read the presentation of <a href='#methods'>natural family planning methods</a> and <a href='#billings'>the story of John and Evelyn Billings</a>.</p>`,
+			`<p>moncycle.app is designed for this second type of method. To learn more, read the presentation of <a href='#methods'>natural family planning methods</a> and <a href='#history'>the story of John and Evelyn Billings</a>.</p>`,
 		],
 	},
 	{
@@ -101,7 +102,8 @@ export const faq: FaqEntry[] = [
 		question: `Do I need training to follow a natural family planning method?`,
 		answer: [
 			`<p>Yes. Learning to observe your cervical mucus takes a few cycles with guidance. The rules of the method must also be taught: how to identify the start of the fertile phase, how to recognise the Peak day and how to interpret a disturbed cycle. Our terms of service also require you to have completed training.</p>`,
-			`<p>moncycle.app does not teach the method and does not correct your interpretation. In France, the <a href='${urls.billingsTrainers}' target='_blank' rel='noopener'>Centre Billings France</a> and <a href='${urls.fertilityCareInstructors}' target='_blank' rel='noopener'>Napro France</a> can direct you to teachers, teaching couples or instructors near you (both websites are in French).</p>`,
+			`<p>moncycle.app does not teach the method and does not correct your interpretation. To find a teacher, a teaching couple or an instructor near you, contact the association that teaches your method.</p>`,
+			`<p>${disclaimer}</p>`,
 		],
 	},
 	{
@@ -110,7 +112,7 @@ export const faq: FaqEntry[] = [
 		question: `How do I observe cervical mucus?`,
 		answer: [
 			`<p>Cervical mucus changes during the cycle under the influence of hormones. As ovulation approaches, it usually becomes more abundant, clearer, stretchier and more slippery. Afterwards, it becomes thicker or disappears. Two things are recorded: the sensation felt at the vulva and the appearance of what you observe. You observe throughout the day, and you enter your observations only once, in the evening.</p>`,
-			`<p>Each method has its own vocabulary and its own codes, and they are not interchangeable. Your teacher or instructor will teach them to you. In moncycle.app, your observations are displayed in the official notation of the method you have chosen. In this way, the person who guides you can read your chart directly.</p>`,
+			`<p>Each method has its own vocabulary and its own codes, and they are not interchangeable. Your teacher or instructor will teach them to you. In moncycle.app, your observations are displayed in the notation of the method you have chosen. In this way, the person who guides you can read your chart directly.</p>`,
 		],
 	},
 	{

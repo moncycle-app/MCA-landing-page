@@ -12,13 +12,15 @@
 	.footer-contact a:hover, .footer-contact a:focus-visible { text-decoration: underline; }
 	.site-footer .email img { border-radius: 3px; background: #fff; }
 
-	.footer-columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding-top: 2.5rem; }
+	.footer-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding-top: 2.5rem; }
 	.footer-columns h2 { margin-bottom: 0.3rem; font-size: inherit; letter-spacing: 0; line-height: 1.55; }
 	.footer-columns li { color: var(--footer-link); }
 	.footer-columns li > a { display: inline-flex; align-items: center; min-height: 2.2rem; text-decoration: none; }
 	.footer-columns li > a:hover { text-decoration: underline; }
 
 	.footer-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 2rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--footer-line); color: var(--footer-muted); font-size: 0.95rem; }
+	/* The disclaimer: its own line, at the very bottom */
+	.footer-disclaimer { flex-basis: 100%; margin-top: 0.6rem; }
 
 	@media (max-width: 52rem) {
 		.site-footer { padding: 2.5rem 0 2rem; }

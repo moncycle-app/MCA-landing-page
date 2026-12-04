@@ -8,21 +8,35 @@ interface Props {
 	lang: Lang;
 }
 
-const { home } = getMessages(Astro.props.lang);
+const { home, ui } = getMessages(Astro.props.lang);
 const { methods, folds } = home;
 ---
 <!-- Methods -->
 <section class="section section-follow" id="methods" aria-labelledby="methods-title">
 	<div class="container">
 		<h2 id="methods-title">{methods.title}</h2>
+		<p class="methods-intro" set:html={methods.intro} />
 		<ul class="methods-summary">
-			{methods.summary.map(({ name, badge, level }) => (
+			{methods.families.map(({ name, observed, badge, level, notations, note }) => (
 				<li>
-					<b>{name}</b>
-					<span class:list={['badge', level === 'full' ? 'tone-green' : 'tone-yellow']}><span aria-hidden="true">{level === 'full' ? emojis.compatible : emojis.partial}</span> {badge}</span>
+					<div class="methods-family">
+						<b>{name}</b>
+						<p set:html={observed} />
+					</div>
+					<span class:list={['badge', level === 'full' ? 'tone-green' : 'tone-yellow']}><span aria-hidden="true">{level === 'full' ? emojis.supported : emojis.partial}</span> {badge}</span>
+					{notations && (
+						<div class="methods-detail">
+							<p set:html={notations.title} />
+							<ul>
+								{notations.items.map((item) => <li set:html={item} />)}
+							</ul>
+						</div>
+					)}
+					{note && <p class="methods-detail" set:html={note} />}
 				</li>
 			))}
 		</ul>
+		<p class="methods-disclaimer" set:html={ui.disclaimer} />
 		<div class="folds">
 			<Fold id="interpretation" tone="red" emoji={emojis.interpretation} {...folds.interpretation}>
 				<p set:html={methods.interpretation} />

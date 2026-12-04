@@ -3,7 +3,7 @@ import type { ScreenshotText } from '../types';
 
 export const screenshots: Record<ScreenshotId, ScreenshotText> = {
 	'cycle-table': {
-		alt: 'Tableau d’un cycle Billings de 26 jours, en mode sombre\u00a0: tampons jaunes, puis tampons «\u00a0bébé\u00a0» jusqu’au jour sommet, suivis des jours comptés et de tampons verts, avec les sensations et observations notées chaque jour.',
+		alt: 'Tableau d’un cycle de 26 jours en notation symptomatique, en mode sombre\u00a0: tampons jaunes, puis tampons «\u00a0bébé\u00a0» jusqu’au jour sommet, suivis des jours comptés et de tampons verts, avec les sensations et observations notées chaque jour.',
 		caption: 'Le tableau d’un cycle',
 	},
 	'temperature-curve': {
@@ -34,8 +34,8 @@ export const screenshots: Record<ScreenshotId, ScreenshotText> = {
 		alt: 'Page «\u00a0Mes données\u00a0»\u00a0: export des observations sur une période choisie, au format PDF, CSV ou NFP.',
 		caption: 'L’export de ses données',
 	},
-	'pdf-billings': {
-		alt: 'Export PDF d’un cycle Billings\u00a0: un tableau avec, pour chaque jour, la date, le tampon, le pic, les unions, les sensations, les observations et le commentaire.',
+	'pdf-symptomatic': {
+		alt: 'Export PDF d’un cycle en notation symptomatique\u00a0: un tableau avec, pour chaque jour, la date, le tampon, le pic, les unions, les sensations, les observations et le commentaire.',
 		caption: 'Le PDF d’un cycle',
 	},
 	'pdf-fertilitycare': {

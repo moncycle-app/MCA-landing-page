@@ -3,7 +3,7 @@ import type { ScreenshotText } from '../types';
 
 export const screenshots: Record<ScreenshotId, ScreenshotText> = {
 	'cycle-table': {
-		alt: 'Chart of a 26-day Billings cycle in dark mode: yellow stamps, then “baby” stamps up to the Peak day, followed by the counted days and green stamps, with the sensations and observations recorded each day.',
+		alt: 'Chart of a 26-day cycle in symptomatic notation, in dark mode: yellow stamps, then “baby” stamps up to the Peak day, followed by the counted days and green stamps, with the sensations and observations recorded each day.',
 		caption: 'A cycle chart',
 	},
 	'temperature-curve': {
@@ -34,8 +34,8 @@ export const screenshots: Record<ScreenshotId, ScreenshotText> = {
 		alt: '“My data” page: export of observations for a chosen period, as PDF, CSV or NFP.',
 		caption: 'Exporting your data',
 	},
-	'pdf-billings': {
-		alt: 'PDF export of a Billings cycle: a table that shows, for each day, the date, the stamp, the Peak, intercourse, sensations, observations and the comment.',
+	'pdf-symptomatic': {
+		alt: 'PDF export of a cycle in symptomatic notation: a table that shows, for each day, the date, the stamp, the Peak, intercourse, sensations, observations and the comment.',
 		caption: 'PDF of a cycle',
 	},
 	'pdf-fertilitycare': {

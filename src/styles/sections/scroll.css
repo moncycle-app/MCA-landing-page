@@ -48,18 +48,18 @@
 	}
 
 	/* Footer --------------------------------------------------------------------------------------------
-	** Footer heights measured with the longest language: ≤ 40rem from 64rem wide, ≤ 47rem from 52rem wide,
-	** more than 70rem on a phone. */
+	** Footer heights measured with the longest language: ≤ 44rem from 52rem wide (43.5rem), more than 70rem
+	** on a phone. */
 
 	/* It fits on the screen: it waits at the bottom, under main, and is uncovered from its bottom up */
-	@media screen and (min-width: 64rem) and (min-height: 40rem), screen and (min-width: 52.01rem) and (min-height: 47rem) {
+	@media screen and (min-width: 52.01rem) and (min-height: 44rem) {
 		.layered + .site-footer { position: sticky; bottom: 0; }
 	}
 
 	/* It is taller than the screen: it starts under the last screen of main and waits below the header,
 	** so the cover uncovers it from its top; once the cover is gone it scrolls on. The block after it gives
 	** back the overlap, so the page keeps its length and the sticky footer room to stay. */
-	@media screen and (max-width: 52rem), screen and (max-width: 63.99rem) and (max-height: 46.99rem), screen and (max-height: 39.99rem) {
+	@media screen and (max-width: 52rem), screen and (max-height: 43.99rem) {
 		.layered + .site-footer {
 			position: sticky;
 			top: var(--header-height);

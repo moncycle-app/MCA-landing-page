@@ -1,6 +1,7 @@
 import { urls } from '../../data/site';
 import type { FaqEntry } from '../types';
 import { publisherLink } from './publisher';
+import { disclaimer } from './ui';
 
 // Frequently asked questions. The visible FAQ and the FAQPage JSON-LD are both generated from this list.
 // Grouped by theme, in display order.
@@ -10,7 +11,7 @@ export const faq: FaqEntry[] = [
 		theme: 'app',
 		question: `Qu’est-ce que moncycle.app&nbsp;?`,
 		answer: [
-			`<p>moncycle.app est un carnet de suivi de cycle conçu pour deux méthodes de régulation naturelle des naissances, celle du Centre Billings France et FertilityCare, avec ou sans température. Vous saisissez vos observations, l’application les présente sous forme de tableau et permet de les exporter. Cette application web gratuite s’utilise aussi bien sur téléphone que sur ordinateur.</p>`,
+			`<p>moncycle.app est un carnet de suivi de cycle conçu pour les méthodes de régulation naturelle des naissances, symptomatiques (comme FertilityCare) ou symptothermiques. Vous saisissez vos observations, l’application les présente sous forme de tableau et permet de les exporter. Cette application web gratuite s’utilise aussi bien sur téléphone que sur ordinateur.</p>`,
 			`<p>Il s’agit d’un outil de bien-être. Ce n’est ni un dispositif médical, ni un moyen de contraception, ni un outil de diagnostic.</p>`,
 		],
 	},
@@ -92,7 +93,7 @@ export const faq: FaqEntry[] = [
 		question: `Qu’est-ce qu’une méthode de régulation naturelle des naissances&nbsp;? Est-ce la même chose que la méthode Ogino&nbsp;?`,
 		answer: [
 			`<p>Non, même si on les confond souvent. La méthode Ogino, dite méthode du calendrier, déduit les jours fertiles de la durée des cycles précédents. Les méthodes d’observation s’appuient jour après jour sur les signes du cycle en cours, c’est-à-dire l’évolution de la glaire cervicale et, pour certaines, la température au réveil. Elles ne prédisent rien.</p>`,
-			`<p>moncycle.app est conçue pour ce second type de méthodes. Pour en savoir plus, consultez la présentation des <a href='#methods'>méthodes de régulation naturelle des naissances</a> et <a href='#billings'>l’histoire des docteurs Billings</a>.</p>`,
+			`<p>moncycle.app est conçue pour ce second type de méthodes. Pour en savoir plus, consultez la présentation des <a href='#methods'>méthodes de régulation naturelle des naissances</a> et <a href='#history'>l’histoire des docteurs Billings</a>.</p>`,
 		],
 	},
 	{
@@ -101,7 +102,8 @@ export const faq: FaqEntry[] = [
 		question: `Faut-il une formation pour suivre une méthode de régulation naturelle des naissances&nbsp;?`,
 		answer: [
 			`<p>Oui. Apprendre à observer sa glaire cervicale demande quelques cycles d’accompagnement, et les règles de la méthode doivent être enseignées. Il faut savoir identifier le début de la phase fertile, repérer le jour sommet ou interpréter un cycle perturbé. Nos conditions d’utilisation exigent d’ailleurs que vous ayez suivi une formation.</p>`,
-			`<p>moncycle.app ne dispense aucun enseignement et ne corrige pas votre interprétation. En France, le <a href='${urls.billingsTrainers}' target='_blank' rel='noopener'>Centre Billings France</a> et <a href='${urls.fertilityCareInstructors}' target='_blank' rel='noopener'>Napro France</a> (entre autres) peuvent vous orienter vers des moniteurs, des couples formateurs ou des instructrices près de chez vous.</p>`,
+			`<p>moncycle.app ne dispense aucun enseignement et ne corrige pas votre interprétation. Pour trouver un moniteur, un couple formateur ou une instructrice près de chez vous, contactez l’association qui enseigne votre méthode.</p>`,
+			`<p>${disclaimer}</p>`,
 		],
 	},
 	{
@@ -110,7 +112,7 @@ export const faq: FaqEntry[] = [
 		question: `Comment observer la glaire cervicale&nbsp;?`,
 		answer: [
 			`<p>La glaire cervicale évolue au fil du cycle sous l’effet des hormones. À l’approche de l’ovulation, elle devient généralement plus abondante, plus claire, plus élastique et glissante. Elle s’épaissit ou disparaît ensuite. On note la sensation ressentie à la vulve et l’aspect de ce qui est observé. L’observation se fait tout au long de la journée, et la saisie une seule fois, le soir.</p>`,
-			`<p>Chaque méthode possède son propre vocabulaire et ses propres codes, qui ne sont pas interchangeables. Votre moniteur ou votre instructrice vous les enseigne. Dans moncycle.app, vos observations s’affichent dans la notation officielle de la méthode choisie, afin que votre tableau soit directement lisible par la personne qui vous accompagne.</p>`,
+			`<p>Chaque méthode possède son propre vocabulaire et ses propres codes, qui ne sont pas interchangeables. Votre moniteur ou votre instructrice vous les enseigne. Dans moncycle.app, vos observations s’affichent dans la notation de la méthode choisie, afin que votre tableau soit directement lisible par la personne qui vous accompagne.</p>`,
 		],
 	},
 	{

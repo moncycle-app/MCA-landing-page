@@ -7,7 +7,7 @@ export const featureGroups: FeatureGroup[] = [
 		features: [
 			{ emoji: 'drop', title: 'Cervical mucus and periods', text: `Sensation, appearance, flow: everything your method has taught you to observe.` },
 			{ emoji: 'thermo', title: 'Temperature, if you measure it', text: `It is added to the chart, with its curve.` },
-			{ emoji: 'list', title: 'Centre Billings France method and FertilityCare', text: `Compatible, each with its official notation.` },
+			{ emoji: 'list', title: 'Cervical mucus methods', text: `Two notations to choose from: symptomatic or FertilityCare™.` },
 			{ emoji: 'ban', title: 'No predictions', text: `The chart shows only what you have entered.` },
 		],
 	},

@@ -5,7 +5,7 @@ export const siteName = 'moncycle.app';
 export const publisherName = 'Tech 4 Fertility';
 
 /** Last modification of the home pages, for the sitemap */
-export const homeLastmod = '2026-11-25';
+export const homeLastmod = '2026-12-04';
 
 /** Date of the fallback key figures written in the HTML of the home page (the texts are in src/i18n/<lang>/home.ts) */
 export const figuresDate = '2026-10-19';
@@ -23,10 +23,6 @@ export const urls = {
 	// PLACEHOLDER: replace with the address of the HelloAsso page before publishing. Used by every donation link.
 	donate: 'https://www.helloasso.com/',
 	tech4fertility: 'https://tech4fertility.org/',
-	billingsTrainers: 'https://www.methode-billings.com/trouver-un-formateur',
-	fertilityCareInstructors: 'https://napro.fr/contacter-une-instructrice/',
-	billingsInternational: 'https://woombinternational.org/',
-	fertilityCareInternational: 'https://www.fertilitycare.org/',
 } as const;
 
 // Remote JSON read by the browser (see scripts/news.ts and scripts/stats.ts).

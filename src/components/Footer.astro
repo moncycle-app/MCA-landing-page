@@ -46,12 +46,6 @@ const external = { target: '_blank', rel: 'noopener' };
 				</ul>
 			</div>
 			<div>
-				<h2>{footer.help.title}</h2>
-				<ul>
-					{footer.help.links.map(({ label, href }) => <li><a href={href} {...external}>{label}</a></li>)}
-				</ul>
-			</div>
-			<div>
 				<h2>{footer.organization.title}</h2>
 				<ul>
 					<li><a href={urls.tech4fertility} {...external}>tech4fertility.org</a></li>
@@ -73,6 +67,7 @@ const external = { target: '_blank', rel: 'noopener' };
 			<a href={legalPath(lang)}>{footer.terms}</a>
 			<p set:html={footer.credits} />
 			<LanguageSwitcher lang={lang} paths={paths} variant="footer" />
+			<p class="footer-disclaimer" set:html={footer.disclaimer} />
 		</div>
 	</div>
 </footer>

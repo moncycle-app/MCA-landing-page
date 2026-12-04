@@ -1,5 +1,33 @@
 @layer sections {
 	/* Header ----------------------------------------------------------- */
+	/* Opaque while it sits on the page background and over the still hero (same sage); it turns
+	** translucent while the cover (see scroll.css) slides under it, blurred so the links stay readable.
+	** The --cover view timeline is inset by the header: "contain 0%" is the top of the cover reaching the
+	** bottom of the header, "contain + header height" the top of the screen. Opaque where the blur or
+	** scroll-driven animations are not available, and on pages without the cover. */
+	@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (animation-timeline: view()) and (timeline-scope: --a) {
+		@media screen {
+			body:has(> .layered) { timeline-scope: --cover; }
+
+			.layered .cover {
+				view-timeline: --cover block;
+				view-timeline-inset: var(--header-height) 0;
+			}
+
+			body:has(> .layered) .site-header.sage {
+				-webkit-backdrop-filter: blur(18px) saturate(1.4);
+				backdrop-filter: blur(18px) saturate(1.4);
+				animation: header-glass linear both;
+				animation-timeline: --cover;
+				animation-range: contain 0% contain var(--header-height);
+			}
+		}
+
+		@keyframes header-glass {
+			to { background-color: color-mix(in srgb, var(--sage) 60%, transparent); }
+		}
+	}
+
 	.header-inner {
 		display: flex;
 		align-items: center;

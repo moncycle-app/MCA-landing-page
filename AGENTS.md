@@ -5,7 +5,7 @@ Guide for AI agents (and humans) working on this repository.
 ## Project
 
 Presentation website of **moncycle.app** (https://www.moncycle.app), a cycle-tracking notebook for natural
-family planning methods (Billings, FertilityCare), published by the Tech 4 Fertility association.
+family planning methods (cervical mucus and symptothermal methods), published by the Tech 4 Fertility association.
 Statically generated with [Astro](https://astro.build) 7, no UI framework, no server adapter.
 The site is **multilingual** (French and English today, built to take more): one home page and one terms of use
 page per language. French is the original language and the reference version of the terms of use.
@@ -52,7 +52,7 @@ src/
     screenshots/           capture1…10.png, the app screenshots of the gallery
   components/              Sections of the home page: Header, Hero, NewsBanner, Table, Demo, Cycles, Methods, Faq, Support,
                            More, Footer (each takes a `lang` prop). Folded blocks: HowItWorks, Features, Gallery (in
-                           Table), Install, Billings, Tech, Terms (in More), all built on Fold.
+                           Table), Install, History, Tech, Terms (in More), all built on Fold.
                            Also CycleTable + CycleRow (interactive table), Couple (drawing and rising squares),
                            DemoAccounts, Icon, IconSprite, EmailLink, LanguageSwitcher, LanguageBanner, SocialMeta
   data/                    Language-independent data: icons, emojis, site constants and URLs, screenshots (images), example
@@ -130,7 +130,7 @@ Every new string must exist in every language.
 - `site.ts`: external URLs (`urls`; `urls.donate` is used by every donation link), remote JSON endpoints (`endpoints`), `homeLastmod`, `figuresDate`.
 - `structured-data.ts`: schema.org JSON-LD (organisation, website, page, application, FAQ), per language.
 
-Sections without repeated items (hero, Billings history, terms summary…) are plain markup in their
+Sections without repeated items (hero, history of the methods, terms summary…) are plain markup in their
 component, with their text in `home.ts`.
 
 ## Images

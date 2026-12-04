@@ -11,7 +11,7 @@ import capture8 from '../assets/screenshots/capture8.png';
 import capture9 from '../assets/screenshots/capture9.png';
 import capture10 from '../assets/screenshots/capture10.png';
 
-export type ScreenshotId = 'cycle-table' | 'temperature-curve' | 'fertilitycare-table' | 'fertilitycare-entry' | 'day-entry' | 'keywords' | 'mini-view' | 'export' | 'pdf-billings' | 'pdf-fertilitycare';
+export type ScreenshotId = 'cycle-table' | 'temperature-curve' | 'fertilitycare-table' | 'fertilitycare-entry' | 'day-entry' | 'keywords' | 'mini-view' | 'export' | 'pdf-symptomatic' | 'pdf-fertilitycare';
 
 export interface Screenshot {
 	id: ScreenshotId;
@@ -31,6 +31,6 @@ export const screenshots: Screenshot[] = [
 	{ id: 'keywords', image: capture6 },
 	{ id: 'mini-view', image: capture7 },
 	{ id: 'export', image: capture8 },
-	{ id: 'pdf-billings', image: capture9 },
+	{ id: 'pdf-symptomatic', image: capture9 },
 	{ id: 'pdf-fertilitycare', image: capture10, wide: true },
 ];

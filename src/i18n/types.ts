@@ -29,6 +29,34 @@ export interface FeatureGroup {
 	features: Feature[];
 }
 
+/** A step of the history timeline */
+export interface HistoryEntry {
+	/** Machine-readable date (`<time datetime>`); omitted for a decade, which HTML cannot express */
+	datetime?: string;
+	label: string;
+	/** HTML */
+	text: string;
+}
+
+/** A family of methods in the Methods section, named after what is observed */
+export interface MethodFamily {
+	name: string;
+	/** HTML: what is observed (and examples of methods) */
+	observed: string;
+	badge: string;
+	/** Level of support: green badge when full, yellow when partial */
+	level: 'full' | 'partial';
+	/** Notations offered by the application for this family */
+	notations?: {
+		/** HTML */
+		title: string;
+		/** HTML, one per notation */
+		items: string[];
+	};
+	/** HTML: what the application does with this family */
+	note?: string;
+}
+
 export interface TechLink {
 	emoji: EmojiName;
 	href: string;

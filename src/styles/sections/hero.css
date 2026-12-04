@@ -1,10 +1,14 @@
 @layer sections {
 	/* Hero -------------------------------------------------------------- */
-	.hero { overflow-x: clip; }
+	/* Room below the header; the section after the hero starts closer (see #table below) */
+	.hero { overflow-x: clip; padding-top: clamp(1.5rem, 5vw, 4.5rem); }
 	.hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; align-items: center; }
 	.hero-lead { max-width: 28rem; margin: 1.4rem 0 1.8rem; font-size: 1.2rem; }
 	.hero .couple-frame { align-self: end; height: min(38rem, 70vh); }
 	.hero .couple { height: 128%; }
+
+	/* First section under the hero: the change of background already separates them */
+	.hero + .cover > .section:first-of-type { padding-top: clamp(3rem, 5vw, 4.5rem); }
 
 	@media (max-width: 52rem) {
 		.hero-grid { grid-template-columns: minmax(0, 1fr); }
