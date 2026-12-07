@@ -38,6 +38,7 @@ export const home = {
 			// Fallback shown when the API cannot be reached (and in the raw HTML)
 			accounts: { label: 'comptes ouverts', value: '2&nbsp;190' },
 			cycles: { label: 'cycles enregistrés', value: '18&nbsp;000' },
+			observations: { label: 'observations saisies', value: '385&nbsp;700' },
 			dateBefore: 'Chiffres arrondis, arrêtés au ',
 			dateLabel: '19&nbsp;octobre&nbsp;2026',
 			dateAfter: '.',
@@ -55,13 +56,13 @@ export const home = {
 		},
 	},
 	methods: {
-		title: 'Votre méthode, sa notation',
-		intro: 'moncycle.app accompagne les méthodes d’observation du cycle. Elles forment deux familles, selon ce que vous observez (<a href="#history">d’où viennent-elles&nbsp;?</a>).',
+		title: 'Méthodes compatibles',
+		intro: 'moncycle.app prend en charge les méthodes d’observation du cycle. Elles forment deux familles, selon ce que vous observez (<a href="#history">d’où viennent-elles&nbsp;?</a>).',
 		families: [
 			{
 				name: 'Méthodes symptomatiques',
 				observed: 'Vous observez la glaire cervicale.',
-				badge: 'Prise en charge',
+				badge: 'Prises en charge',
 				level: 'full',
 				notations: {
 					title: 'Dans l’application, vous choisissez entre deux notations&nbsp;:',
@@ -74,9 +75,9 @@ export const home = {
 			{
 				name: 'Méthodes symptothermiques',
 				observed: 'Vous observez la glaire cervicale et relevez votre température au réveil. Exemples&nbsp;: Cyclamen, SensiPlan, Méthode M.',
-				badge: 'Prise en charge en partie',
-				level: 'partial',
-				note: 'Votre courbe de température s’affiche au-dessus du cycle, mais l’application ne l’exploite qu’en partie.',
+				badge: 'Prises en charge',
+				level: 'full',
+				note: 'Votre courbe de température s’affiche au-dessus du cycle.',
 			},
 		] as MethodFamily[],
 		interpretation: 'moncycle.app ne fait pas de prédiction et ne vérifie pas que vous respectez les règles de la méthode. Comme le carnet papier, c’est un support, qui ne remplace pas votre moniteur ou votre instructrice. Si vous découvrez les méthodes de régulation naturelle des naissances, ou si une règle soulève une question, adressez-vous à un moniteur ou à une instructrice de l’association qui enseigne la méthode que vous suivez.',
@@ -152,9 +153,7 @@ export const home = {
 		alsoAvailable: 'Elles sont également disponibles&nbsp;:',
 	},
 	cycles: {
-		// {cycles} and {accounts}: live figures, with the fallback values of features.figures
-		title: '{cycles} cycles déjà notés',
-		text: 'Par {accounts} comptes, sans publicité ni prédiction. Le code est open source et les données sont hébergées en France par OVH.',
+		title: 'moncycle.app en chiffres',
 		mini: 'Cycle du {start} au {end} de <b>{count}</b> jours',
 		miniLabel: 'Deux cycles d’exemple dans la vue mini',
 	},

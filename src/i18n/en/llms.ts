@@ -11,7 +11,7 @@ Key facts (reference: the terms of service, version 2.0, in effect from 1 Novemb
 
 - Free, with no subscription, no advertising and no tracking. The data is never sold. The application is funded by donations.
 - Cervical mucus methods: supported. Two notations to choose from: symptomatic (colour stamps, with sensations and observations written out in full) or FertilityCare™ (codes of the Creighton Model).
-- Symptothermal methods (cervical mucus and waking temperature, such as Cyclamen, SensiPlan or Méthode M): partly supported. The temperature curve is displayed above the cycle, but the application only makes partial use of it.
+- Symptothermal methods (cervical mucus and waking temperature, such as Cyclamen, SensiPlan or Méthode M): supported. The temperature curve is displayed above the cycle.
 - Web application (not on the App Store or Google Play): it can be added to the home screen of an iPhone or an Android device. Tech 4 Fertility is preparing iOS and Android apps.
 - PDF, CSV and NFP export; automatic email delivery of each completed cycle (off by default), to up to 5 notification addresses; sync across devices; dark mode; two-factor authentication (TOTP).
 - Data hosted in France at OVH, no transfer outside the European Union, GDPR compliance.

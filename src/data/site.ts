@@ -4,8 +4,14 @@
 export const siteName = 'moncycle.app';
 export const publisherName = 'Tech 4 Fertility';
 
+/**
+ * Whether the association accepts donations yet. While false, the support section (#support), its header link
+ * and the donate link of the footer are left out of the pages; their text and markup stay in place.
+ */
+export const donationsOpen = false;
+
 /** Last modification of the home pages, for the sitemap */
-export const homeLastmod = '2026-12-04';
+export const homeLastmod = '2026-12-07';
 
 /** Date of the fallback key figures written in the HTML of the home page (the texts are in src/i18n/<lang>/home.ts) */
 export const figuresDate = '2026-10-19';

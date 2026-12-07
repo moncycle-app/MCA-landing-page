@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { getMessages } from '../i18n';
 import { homePath, langs, legalPath, type Lang } from '../i18n/config';
-import { urls } from '../data/site';
+import { donationsOpen, urls } from '../data/site';
 
 interface Props {
 	lang: Lang;
@@ -49,7 +49,7 @@ const external = { target: '_blank', rel: 'noopener' };
 				<h2>{footer.organization.title}</h2>
 				<ul>
 					<li><a href={urls.tech4fertility} {...external}>tech4fertility.org</a></li>
-					<li><a href={urls.donate} {...external}>{footer.organization.donate}</a></li>
+					{donationsOpen && <li><a href={urls.donate} {...external}>{footer.organization.donate}</a></li>}
 				</ul>
 			</div>
 			<div>

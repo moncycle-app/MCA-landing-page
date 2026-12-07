@@ -1,6 +1,6 @@
 @layer sections {
 	/* Methods ----------------------------------------------------------- */
-	.methods-intro { max-width: 46rem; margin-top: 1rem; font-size: var(--step-1); line-height: 1.5; }
+	.methods-intro { margin-top: 1rem; font-size: var(--step-1); line-height: 1.5; }
 	.methods-summary { margin: 1.75rem 0; }
 	/* Name and observation on the left, badge at the top right, details below the name */
 	.methods-summary > li { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 0.6rem 2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
@@ -8,7 +8,7 @@
 	.methods-family p { margin-top: 0.15rem; color: var(--muted); }
 	.methods-summary .badge { grid-column: 2; grid-row: 1; margin-top: 0.15rem; padding: 0.35rem 0.9rem; border-radius: 999px; background: var(--tint); color: var(--accent); font-weight: 600; white-space: nowrap; }
 	/* What the application offers for the family: its own line, under the name and the badge */
-	.methods-detail { grid-column: 1; max-width: 46rem; }
+	.methods-detail { grid-column: 1; }
 	.methods-detail li { margin-inline-start: 1.15rem; list-style: disc; }
 	.methods-disclaimer { margin-bottom: 1.75rem; color: var(--muted); font-size: var(--step--1); }
 	/* Narrow screens: one column, the badge under the observation */

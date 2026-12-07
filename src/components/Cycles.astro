@@ -12,10 +12,7 @@ interface Props {
 const { lang } = Astro.props;
 const { cycles, features } = getMessages(lang).home;
 const { figures } = features;
-// Live figures (scripts/stats.ts); the values in the HTML are the fallback
-const figure = (name: 'accounts' | 'cycles') => `<span class="figure" data-stat="${name}">${figures[name].value}</span>`;
-const title = cycles.title.replace('{cycles}', figure('cycles'));
-const text = cycles.text.replace('{accounts}', figure('accounts'));
+const stats = ['cycles', 'observations', 'accounts'] as const;
 const heading = (start: string, count: number) => cycles.mini
 	.replace('{start}', shortDate(lang, addDays(start, 0)))
 	.replace('{end}', shortDate(lang, addDays(start, count - 1)))
@@ -25,8 +22,16 @@ const heading = (start: string, count: number) => cycles.mini
 <section class="section" id="figures" aria-labelledby="figures-title" data-stats-src={endpoints.stats}>
 	<div class="container cycles-grid">
 		<div>
-			<h2 id="figures-title" set:html={title} />
-			<p class="cycles-text" set:html={text} />
+			<h2 id="figures-title">{cycles.title}</h2>
+			<!-- Live figures (scripts/stats.ts); the values in the HTML are the fallback -->
+			<dl class="figures">
+				{stats.map((name) => (
+					<div>
+						<dt>{figures[name].label}</dt>
+						<dd data-stat={name} set:html={figures[name].value} />
+					</div>
+				))}
+			</dl>
 			<p class="small">{figures.dateBefore}<time data-stats-date datetime={figuresDate} set:html={figures.dateLabel} />{figures.dateAfter}</p>
 		</div>
 		<div role="img" aria-label={cycles.miniLabel}>

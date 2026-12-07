@@ -38,6 +38,7 @@ export const home = {
 			// Fallback shown when the API cannot be reached (and in the raw HTML)
 			accounts: { label: 'accounts opened', value: '2,190' },
 			cycles: { label: 'cycles recorded', value: '18,000' },
+			observations: { label: 'observations entered', value: '385,700' },
 			dateBefore: 'Rounded figures, as of ',
 			dateLabel: '19&nbsp;October&nbsp;2026',
 			dateAfter: '.',
@@ -55,7 +56,7 @@ export const home = {
 		},
 	},
 	methods: {
-		title: 'Your method, its notation',
+		title: 'Compatible methods',
 		intro: 'moncycle.app supports cycle observation methods. They form two families, depending on what you observe (<a href="#history">where do they come from?</a>).',
 		families: [
 			{
@@ -74,9 +75,9 @@ export const home = {
 			{
 				name: 'Symptothermal methods',
 				observed: 'You observe your cervical mucus and record your temperature on waking. Examples: Cyclamen, SensiPlan, Méthode M.',
-				badge: 'Partly supported',
-				level: 'partial',
-				note: 'Your temperature curve is displayed above the cycle, but the application only makes partial use of it.',
+				badge: 'Supported',
+				level: 'full',
+				note: 'Your temperature curve is displayed above the cycle.',
 			},
 		] as MethodFamily[],
 		interpretation: 'moncycle.app does not try to make predictions or to check that you follow the rules of the method. It does not replace your teacher or instructor. It is a digital aid, just like the paper notebook. If you are new to natural family planning, or if you have a question about a rule, contact a teacher or instructor from the association that teaches your method.',
@@ -152,9 +153,7 @@ export const home = {
 		alsoAvailable: 'The French version prevails. The terms are also available in:',
 	},
 	cycles: {
-		// {cycles} and {accounts}: live figures, with the fallback values of features.figures
-		title: '{cycles} cycles already recorded',
-		text: 'By {accounts} accounts, with no advertising and no predictions. The code is open source and the data is hosted in France by OVH.',
+		title: 'moncycle.app in numbers',
 		mini: 'Cycle from {start} to {end}, <b>{count}</b> days',
 		miniLabel: 'Two example cycles in the mini view',
 	},

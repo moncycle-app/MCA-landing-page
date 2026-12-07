@@ -5,6 +5,7 @@ import Tech from './Tech.astro';
 import Terms from './Terms.astro';
 import { getMessages } from '../i18n';
 import type { Lang } from '../i18n/config';
+import { donationsOpen } from '../data/site';
 
 interface Props {
 	lang: Lang;
@@ -14,7 +15,7 @@ const { lang } = Astro.props;
 const { more } = getMessages(lang).home;
 ---
 <!-- Going further: everything else, folded -->
-<section class="section" id="more" aria-labelledby="more-title">
+<section class:list={['section', { 'section-follow': !donationsOpen }]} id="more" aria-labelledby="more-title">
 	<div class="container">
 		<h2 id="more-title">{more.title}</h2>
 		<div class="folds">

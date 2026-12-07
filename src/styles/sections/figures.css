@@ -1,8 +1,11 @@
 @layer sections {
 	/* Key figures and mini view ----------------------------------------- */
 	.cycles-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-	.cycles-text { max-width: 30rem; margin-top: 1.2rem; font-size: 1.15rem; }
-	.figure { white-space: nowrap; }
+	/* Large number, its label below (the label comes first in the HTML) */
+	.figures { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; margin-top: 1.5rem; }
+	.figures > div { display: flex; flex-direction: column-reverse; }
+	.figures dd { color: var(--accent-green); font-size: 2.25rem; font-weight: 800; line-height: 1.1; white-space: nowrap; }
+	.figures dt { margin-top: 0.2rem; font-size: var(--step--1); font-weight: 600; }
 
 	.mini-title { margin-bottom: 0.2rem; color: var(--muted); }
 	.mini-title b { color: var(--accent-green); font-weight: 800; }

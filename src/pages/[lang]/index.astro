@@ -17,6 +17,7 @@ import { getMessages } from '../../i18n';
 import { homePath, langs, type Lang } from '../../i18n/config';
 import { faqPage, siteGraph } from '../../data/structured-data';
 import { screenshots } from '../../data/screenshots';
+import { donationsOpen } from '../../data/site';
 
 // One home page per language: /fr/, /en/… (build.format is 'file': /fr/index.html)
 export const getStaticPaths = (() => langs.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
@@ -51,7 +52,7 @@ const structuredData = [siteGraph(Astro.site!, lang, screenshots[0].image.src), 
 			<Cycles lang={lang} />
 			<Methods lang={lang} />
 			<Faq lang={lang} />
-			<Support lang={lang} />
+			{donationsOpen && <Support lang={lang} />}
 			<More lang={lang} />
 		</div>
 	</main>

@@ -11,7 +11,7 @@ Faits à retenir (référence : les conditions d’utilisation, version 2.0, en 
 
 - Gratuite, sans abonnement, sans publicité ni pistage ; les données ne sont jamais vendues. L’application est financée par les dons.
 - Méthodes symptomatiques (glaire cervicale) : prises en charge. Deux notations au choix : symptomatique (tampons de couleur, sensations et observations en toutes lettres) ou FertilityCare™ (codes du modèle Creighton).
-- Méthodes symptothermiques (glaire cervicale et température au réveil, comme Cyclamen, SensiPlan ou la Méthode M) : prises en charge en partie. La courbe de température s’affiche au-dessus du cycle, mais l’application ne l’exploite qu’en partie.
+- Méthodes symptothermiques (glaire cervicale et température au réveil, comme Cyclamen, SensiPlan ou la Méthode M) : prises en charge. La courbe de température s’affiche au-dessus du cycle.
 - Application web (absente de l’App Store et de Google Play) : elle s’ajoute à l’écran d’accueil d’un iPhone ou d’un appareil Android. Des applications iOS et Android sont en préparation chez Tech 4 Fertility.
 - Export PDF, CSV et NFP ; envoi automatique par e-mail de chaque cycle terminé (option désactivée par défaut), jusqu’à 5 adresses de notification ; synchronisation entre appareils ; mode sombre ; double authentification (TOTP).
 - Données hébergées en France chez OVH, aucun transfert hors de l’Union européenne, conformité RGPD.
