@@ -4,7 +4,8 @@
 	** translucent while the cover (see scroll.css) slides under it, blurred so the links stay readable.
 	** The --cover view timeline is inset by the header: "contain 0%" is the top of the cover reaching the
 	** bottom of the header, "contain + header height" the top of the screen. Opaque where the blur or
-	** scroll-driven animations are not available, and on pages without the cover. */
+	** scroll-driven animations are not available, and on pages without the cover.
+	** The animation uses longhands: the minifier would fold animation-timeline into the shorthand, which browsers reject. */
 	@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (animation-timeline: view()) and (timeline-scope: --a) {
 		@media screen {
 			body:has(> .layered) { timeline-scope: --cover; }
@@ -17,7 +18,9 @@
 			body:has(> .layered) .site-header.sage {
 				-webkit-backdrop-filter: blur(18px) saturate(1.4);
 				backdrop-filter: blur(18px) saturate(1.4);
-				animation: header-glass linear both;
+				animation-name: header-glass;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
 				animation-timeline: --cover;
 				animation-range: contain 0% contain var(--header-height);
 			}

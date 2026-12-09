@@ -35,5 +35,8 @@ export const urls = {
 // Override them in .env to test against another server (see .env.example).
 export const endpoints = {
 	news: import.meta.env.PUBLIC_NEWS_URL || `${urls.tech4fertility}latest-news.json`,
-	stats: import.meta.env.PUBLIC_STATS_URL || 'https://tableau.moncycle.app/api/pub_stat',
+	// Tried in order: v3 first, v2 as a fallback (same format)
+	stats: import.meta.env.PUBLIC_STATS_URL
+		? [import.meta.env.PUBLIC_STATS_URL]
+		: ['https://tableau.moncycle.app/api/v3/pub_stat', 'https://tableau.moncycle.app/api/v2/pub_stat'],
 };

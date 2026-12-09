@@ -22,13 +22,17 @@
 	/* Hero ----------------------------------------------------------------------------------------------
 	** Scroll-driven: the hero scrolls normally until its bottom reaches the bottom of the screen (at once
 	** when it is shorter than the screen), then a translation cancels the scroll until it is covered.
+	** Longhands on purpose: the CSS minifier would fold animation-timeline into the `animation` shorthand,
+	** which browsers do not parse (the animation would silently stop working in the build).
 	** The exit range lasts min(hero height, screen − header) of scroll: the translation is that distance. */
 	@supports (animation-timeline: view()) {
 		@media screen {
 			.layered .hero {
 				view-timeline: --hero block;
 				view-timeline-inset: var(--header-height) 0;
-				animation: hero-stay linear both;
+				animation-name: hero-stay;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
 				animation-timeline: --hero;
 				animation-range: exit 0% exit 100%;
 			}

@@ -19,7 +19,7 @@ const heading = (start: string, count: number) => cycles.mini
 	.replace('{count}', String(count));
 ---
 <!-- Key figures, with two cycles in the mini view -->
-<section class="section" id="figures" aria-labelledby="figures-title" data-stats-src={endpoints.stats}>
+<section class="section" id="figures" aria-labelledby="figures-title" data-stats-src={endpoints.stats.join(' ')}>
 	<div class="container cycles-grid">
 		<div>
 			<h2 id="figures-title">{cycles.title}</h2>

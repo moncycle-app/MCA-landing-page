@@ -16,15 +16,26 @@ function read(json: any): Stats {
 	return Object.fromEntries(Object.entries(V1_KEYS).map(([key, v1]) => [key, json?.[v1]]));
 }
 
+// Tries each URL in order and returns the figures of the first one that answers
+async function load(urls: string[]): Promise<Stats> {
+	for (const url of urls) {
+		try {
+			const response = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(TIMEOUT) });
+			if (response.ok) return read(await response.json());
+		} catch {
+			// unreachable or blocked (CORS, 404): try the next one
+		}
+	}
+	throw new Error('unavailable');
+}
+
 export async function initStats(root: HTMLElement | null): Promise<void> {
 	if (!root) return;
 	const lang = document.documentElement.lang as Lang;
 	const format = new Intl.NumberFormat(locales[lang].dateLocale);
 	const cells = [...document.querySelectorAll<HTMLElement>('[data-stat]')];
 	try {
-		const response = await fetch(root.dataset.statsSrc ?? '', { cache: 'no-cache', signal: AbortSignal.timeout(TIMEOUT) });
-		if (!response.ok) throw new Error(String(response.status));
-		const values = read(await response.json());
+		const values = await load((root.dataset.statsSrc ?? '').split(' ').filter(Boolean));
 		// all or nothing: never show live and stale numbers side by side
 		if (!cells.every((cell) => Number.isFinite(values[cell.dataset.stat ?? '']))) throw new Error('format');
 		for (const cell of cells) cell.textContent = format.format(values[cell.dataset.stat ?? ''] as number);
