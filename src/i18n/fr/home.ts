@@ -91,7 +91,7 @@ export const home = {
 			{ datetime: '1964-12', label: 'Décembre 1964', text: 'John Billings publie son premier livre, <cite lang="en">The Ovulation Method</cite>. Son épouse Evelyn, elle aussi médecin, en a relu le manuscrit et travaille désormais avec lui, en particulier sur les cycles difficiles à lire. Elle apprend à reconnaître, dans les tableaux des femmes, les schémas de sécheresse et de glaire qui précèdent l’ovulation, mais aussi ceux qui signalent les jours infertiles.' },
 			{ datetime: '1965', label: '1965', text: 'En Autriche, le médecin Josef Rötzer publie <cite lang="de">Kinderzahl und Liebesehe</cite>. Il est le premier à associer l’observation de la glaire cervicale à la courbe de température. C’est la première méthode symptothermique.' },
 			{ datetime: '1972-02-05', label: '5 février 1972', text: '<cite lang="en">The Lancet</cite> publie l’étude du couple Billings, cosignée par H.&nbsp;G.&nbsp;Burger et par le chercheur James Brown, arrivé à Melbourne en 1962 pour créer l’unité d’endocrinologie du Royal Women’s Hospital. Les dosages hormonaux confirment ce que les femmes observaient. Les changements de la glaire suivent les variations des œstrogènes et de la progestérone.' },
-			{ label: 'Années 1970', text: 'Les deux familles se séparent. John et Evelyn Billings, qui enseignaient d’abord la glaire et la température, ne retiennent plus que la glaire. Leur méthode de l’ovulation devient la première méthode symptomatique. Les méthodes symptothermiques, elles, continuent d’associer les deux signes.' },
+			{ label: 'Années 1970', text: 'Les deux familles se séparent. John et Evelyn Billings, qui enseignaient d’abord la glaire et la température, ne retiennent plus que la glaire. Leur méthode devient la première méthode fondée sur la seule glaire cervicale. Les méthodes symptothermiques, elles, continuent d’associer les deux signes.' },
 			{ label: 'Années 1980', text: 'De nouvelles méthodes naissent de ces deux familles. À partir de 1985, l’Institut Paul&nbsp;VI, aux États-Unis, enseigne le modèle Creighton, une méthode symptomatique dont la notation est celle de FertilityCare™. En Allemagne, une méthode symptothermique est développée à partir de 1981 à l’université de Düsseldorf. Enseignée depuis 1987, elle s’appelle aujourd’hui SensiPlan.' },
 		] as HistoryEntry[],
 		turningPoint: {
@@ -104,14 +104,6 @@ export const home = {
 		reference: {
 			title: 'L’article original des Billings',
 			citation: 'Billings EL, Brown JB, Billings JJ, Burger HG. <cite>Symptoms and hormonal changes accompanying ovulation</cite>. The Lancet, 1972;1(7745):282-284. <a href="https://doi.org/10.1016/S0140-6736(72)90291-7" target="_blank" rel="noopener">doi:10.1016/S0140-6736(72)90291-7</a>',
-			sourcesTitle: 'Sources',
-			sources: [
-				{ href: 'https://en.wikipedia.org/wiki/John_and_Evelyn_Billings', hreflang: 'en', label: 'John and Evelyn Billings, Wikipédia (anglais)' },
-				{ href: 'https://en.wikipedia.org/wiki/Fertility_awareness', hreflang: 'en', label: 'Fertility awareness, Wikipédia (anglais)' },
-				{ href: 'https://de.wikipedia.org/wiki/Symptothermale_Methode', hreflang: 'de', label: 'Symptothermale Methode, Wikipédia (allemand)' },
-				{ href: 'https://link.springer.com/article/10.1007/BF01849421', hreflang: 'en', label: 'Fertility awareness in the 1990s, Springer (anglais)' },
-				{ href: 'http://www.cmq.org.uk/CMQ/2015/May/symptothermal_method_of_natural.html', hreflang: 'en', label: 'The Symptothermal Method of Natural Family Planning, Catholic Medical Quarterly (anglais)' },
-			] as { href: string; hreflang?: string; label: string }[],
 		},
 	},
 	faq: {

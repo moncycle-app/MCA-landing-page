@@ -26,16 +26,8 @@ const { reference, turningPoint } = history;
 			<div>{turningPoint.paragraphs.map((paragraph) => <p set:html={paragraph} />)}</div>
 		</li>
 	</ol>
-	<div class="columns-2 references">
-		<div>
-			<h4>{reference.title}</h4>
-			<p lang="en" set:html={reference.citation} />
-		</div>
-		<div>
-			<h4>{reference.sourcesTitle}</h4>
-			<ul>
-				{reference.sources.map(({ href, hreflang, label }) => <li><a href={href} hreflang={hreflang} target="_blank" rel="noopener">{label}</a></li>)}
-			</ul>
-		</div>
+	<div class="references">
+		<h4>{reference.title}</h4>
+		<p lang="en" set:html={reference.citation} />
 	</div>
 </Fold>

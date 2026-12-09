@@ -104,14 +104,6 @@ export const home = {
 		reference: {
 			title: 'The original article by the Billings',
 			citation: 'Billings EL, Brown JB, Billings JJ, Burger HG. <cite>Symptoms and hormonal changes accompanying ovulation</cite>. The Lancet, 1972;1(7745):282-284. <a href="https://doi.org/10.1016/S0140-6736(72)90291-7" target="_blank" rel="noopener">doi:10.1016/S0140-6736(72)90291-7</a>',
-			sourcesTitle: 'Sources',
-			sources: [
-				{ href: 'https://en.wikipedia.org/wiki/John_and_Evelyn_Billings', hreflang: 'en', label: 'John and Evelyn Billings, Wikipedia' },
-				{ href: 'https://en.wikipedia.org/wiki/Fertility_awareness', hreflang: 'en', label: 'Fertility awareness, Wikipedia' },
-				{ href: 'https://de.wikipedia.org/wiki/Symptothermale_Methode', hreflang: 'de', label: 'Symptothermale Methode, Wikipedia (German)' },
-				{ href: 'https://link.springer.com/article/10.1007/BF01849421', hreflang: 'en', label: 'Fertility awareness in the 1990s, Springer' },
-				{ href: 'http://www.cmq.org.uk/CMQ/2015/May/symptothermal_method_of_natural.html', hreflang: 'en', label: 'The Symptothermal Method of Natural Family Planning, Catholic Medical Quarterly' },
-			] as { href: string; hreflang?: string; label: string }[],
 		},
 	},
 	faq: {
