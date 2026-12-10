@@ -5,7 +5,7 @@ import Tech from './Tech.astro';
 import Terms from './Terms.astro';
 import { getMessages } from '../i18n';
 import type { Lang } from '../i18n/config';
-import { donationsOpen } from '../data/site';
+import { donationsOpen, historyVisible } from '../data/site';
 
 interface Props {
 	lang: Lang;
@@ -20,7 +20,7 @@ const { more } = getMessages(lang).home;
 		<h2 id="more-title">{more.title}</h2>
 		<div class="folds">
 			<Install lang={lang} />
-			<History lang={lang} />
+			{historyVisible && <History lang={lang} />}
 			<Tech lang={lang} />
 			<Terms lang={lang} />
 		</div>

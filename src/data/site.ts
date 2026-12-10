@@ -10,6 +10,12 @@ export const publisherName = 'Tech 4 Fertility';
  */
 export const donationsOpen = false;
 
+/**
+ * Whether the history block (#history, "Where these methods come from") is shown in "Going further".
+ * While false it is left out of the pages; its text and component stay in place.
+ */
+export const historyVisible = false;
+
 /** Last modification of the home pages, for the sitemap */
 export const homeLastmod = '2026-12-07';
 
