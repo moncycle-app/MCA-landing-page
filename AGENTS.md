@@ -161,6 +161,9 @@ What a link to the site looks like when shared (WhatsApp, iMessage, Signal, Face
 - One card per language, `src/assets/og/preview-<lang>.jpg`: **1200×630 JPEG under 300 KB** (WhatsApp drops larger
   images; aim for 200 KB). Keep the margins (60 px or more), nothing essential in the top and bottom 20 px (X crops
   to 2:1), and the title at 48 px or more. The source of the current cards is not versioned.
+- Square thumbnails (Signal, WhatsApp, iMessage…) crop the centre of that same image: keep everything that matters
+  inside the central 630×630 square (x 285 to 915), with no text crossing its edges. There is no reliable tag for
+  a separate square image (Signal only reads the first `og:image`), so do not add one.
 - They are not imported (no `astro:assets` conversion or resizing): `src/data/og.ts` reads them and
   `src/pages/og/[file].ts` serves them as `/og/preview-<lang>.<hash>.jpg`. Replacing a file changes its URL, which
   makes every platform fetch it again.
