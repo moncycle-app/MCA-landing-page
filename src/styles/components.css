@@ -76,6 +76,11 @@
 	.button[aria-disabled='true'] { opacity: 0.45; cursor: default; }
 	.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
+	/* Phones: the buttons share the row, or each takes a full row when they do not fit, aligned either way */
+	@media (max-width: 37.5rem) {
+		.actions > .button { flex: 1 1 auto; padding: 0.7rem 1rem; font-size: 1rem; text-align: center; }
+	}
+
 	/* Tones: a tint and its accent. Titles inside a tinted block are a shade of the accent. */
 	.tone-green { --tint: var(--tint-green); --accent: var(--accent-green); }
 	.tone-yellow { --tint: var(--tint-yellow); --accent: var(--accent-yellow); }

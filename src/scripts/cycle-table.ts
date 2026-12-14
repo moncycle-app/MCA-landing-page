@@ -161,8 +161,14 @@ export function initCycleTable(root: HTMLElement): void {
 		timer = window.setTimeout(step, FILL_DELAY);
 	});
 
-	// Keep room for the complete cycle, whatever the width, so that the page does not move as the table fills in
+	// Keep room for the complete cycle, so that the page does not move as the table fills in. Not on phones,
+	// where the columns are stacked: the table only keeps a little room under its last row (CSS) and grows with it.
+	const compact = window.matchMedia('(max-width: 52rem)');
 	const reserve = () => {
+		if (compact.matches) {
+			list.style.minHeight = '';
+			return;
+		}
 		const ghost = list.cloneNode(false) as HTMLElement;
 		ghost.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${list.clientWidth}px`;
 		ghost.append(...example.map((li) => li.cloneNode(true)).reverse());
@@ -176,6 +182,7 @@ export function initCycleTable(root: HTMLElement): void {
 		width = list.clientWidth;
 		reserve();
 	}).observe(list);
+	compact.addEventListener('change', reserve);
 	reserve();
 	start();
 	root.dataset.ready = '';

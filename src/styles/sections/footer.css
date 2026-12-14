@@ -26,7 +26,9 @@
 		.site-footer { padding: 2.5rem 0 2rem; }
 		.footer-top { grid-template-columns: 1fr; gap: 1.5rem; padding-bottom: 2rem; }
 		.footer-contact { padding: 1.25rem; }
-		.footer-columns { grid-template-columns: 1fr 1fr; gap: 1.5rem 1.5rem; padding-top: 2rem; }
+		.footer-columns { grid-template-columns: auto 1fr; align-items: start; gap: 1.5rem; padding-top: 2rem; }
+		/* The long first column on the left, the two others stacked on the right: no hole under the short one */
+		.footer-columns > :first-child { grid-row: span 2; }
 		.footer-columns li > a { min-height: var(--tap); }
 	}
 }

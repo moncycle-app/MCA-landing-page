@@ -19,4 +19,11 @@
 		.demo-accounts { column-gap: 0.8rem; font-size: 0.95rem; }
 		.demo-video { max-width: 17rem; margin: auto; }
 	}
+
+	/* Phones: each label above its value, so that an address never breaks */
+	@media (max-width: 37.5rem) {
+		.demo-accounts { grid-template-columns: minmax(0, 1fr); row-gap: 0; font-size: 1rem; }
+		.demo-accounts dd + dt { margin-top: 0.7rem; }
+		.demo-accounts dt { color: var(--muted); font-size: var(--step--1); }
+	}
 }

@@ -15,4 +15,15 @@
 		.hero .couple-frame { height: 23rem; }
 		.hero .couple { width: min(21.85rem, 100%); height: auto; align-self: flex-start; }
 	}
+
+	/* Phones: tighter text, and the drawing takes the rest of the first screen. The frame gets what the
+	** screen leaves under the text (about 24rem below the header, measured with the longest language) and
+	** shows the top half of the drawing: the faces and the phone, where the squares rise. */
+	@media (max-width: 37.5rem) {
+		.hero { padding-top: 1.25rem; }
+		.hero h1 { font-size: clamp(2.1rem, 9.6vw, 2.6rem); }
+		.hero-lead { margin: 0.9rem 0 1.3rem; font-size: 1.05rem; }
+		.hero .couple-frame { height: clamp(15rem, 100svh - var(--header-height) - 24rem, 24rem); margin-top: 0.5rem; }
+		.hero .couple { width: auto; height: min(200%, (100vw - 2.5rem) * 1612 / 928); }
+	}
 }

@@ -9,10 +9,18 @@
 
 	.mini-title { margin-bottom: 0.2rem; color: var(--muted); }
 	.mini-title b { color: var(--accent-green); font-weight: 800; }
-	.mini { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 1.6rem; }
-	.mini li { width: calc((100% - 48px) / 25); min-width: 1.1rem; text-align: center; }
-	.mini .cycle-stamp { width: 100%; height: auto; aspect-ratio: 1; border-radius: 22%; font-size: 0.85rem; }
-	.mini em { display: block; height: 1.35rem; color: var(--marker); font-size: 0.72rem; font-style: normal; font-weight: 700; line-height: 1.35rem; }
+	/* One solid timeline per cycle, as in the application: the days touch, only the ends are rounded.
+	   The length is proportional to the number of days (28 days fill the width). */
+	.mini { display: flex; margin-bottom: 1.6rem; container-type: inline-size; }
+	.mini li { flex: 0 0 calc(100% / 28); text-align: center; }
+	.mini .cycle-stamp { width: 100%; height: 1.1rem; border-radius: 0; box-shadow: none; font-size: clamp(0.5rem, 3.1cqw, 0.9rem); line-height: 1; }
+	.mini li:first-child .cycle-stamp { border-start-start-radius: 0.55rem; border-end-start-radius: 0.55rem; }
+	.mini li:last-child .cycle-stamp { border-start-end-radius: 0.55rem; border-end-end-radius: 0.55rem; }
+	.mini .stamp-baby > .cycle-stamp { box-shadow: inset 0 1px #ccc, inset 0 -1px #ccc; }
+	.mini li:first-child.stamp-baby > .cycle-stamp { box-shadow: inset 0 1px #ccc, inset 0 -1px #ccc, inset 1px 0 #ccc; }
+	.mini li:last-child.stamp-baby > .cycle-stamp { box-shadow: inset 0 1px #ccc, inset 0 -1px #ccc, inset -1px 0 #ccc; }
+	.mini .stamp-unknown > .cycle-stamp { font-size: 0.7rem; }
+	.mini em { display: block; height: 1.2rem; color: var(--marker); font-size: 0.7rem; font-style: normal; font-weight: 700; line-height: 1.2rem; white-space: nowrap; }
 
 	@media (max-width: 52rem) {
 		.cycles-grid { grid-template-columns: minmax(0, 1fr); }

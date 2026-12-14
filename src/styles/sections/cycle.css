@@ -63,7 +63,8 @@
 	.cycle-table h3 i { color: var(--muted); font-style: normal; }
 	.cycle-table h3 b { color: var(--accent-green); font-weight: 800; }
 
-	.cycle-rows { display: grid; align-content: start; gap: 3px; }
+	/* The days touch: the colored column is one solid timeline, rounded at the first and last day only */
+	.cycle-rows { display: grid; align-content: start; }
 
 	/* With JavaScript, only the days the script starts from are shown until it runs (newest first) */
 	.js .cycle:not([data-ready]) .cycle-row:nth-child(-n + 12) { display: none; }
@@ -75,7 +76,6 @@
 		align-items: center;
 		min-height: 1.75rem;
 		padding-right: 0.8rem;
-		border-radius: 0.45rem;
 		background: var(--row);
 		font-family: var(--font-table);
 		font-weight: 400;
@@ -127,10 +127,16 @@
 		font-size: 1rem;
 	}
 
+	/* In the table, the stamp fills the height of its row, so the stamps of the days join into one bar */
+	.cycle-row > .cycle-stamp { align-self: stretch; width: 100%; height: auto; border-radius: 0; box-shadow: none; }
+	.cycle-row:first-child > .cycle-stamp { border-start-start-radius: 0.45rem; border-start-end-radius: 0.45rem; }
+	.cycle-row:last-child > .cycle-stamp { border-end-start-radius: 0.45rem; border-end-end-radius: 0.45rem; }
+	.cycle-row.stamp-baby > .cycle-stamp { box-shadow: inset 1.5px 0 #ccc, inset -1.5px 0 #ccc; }
+
 	.stamp-red > .cycle-stamp { background: var(--stamp-red); }
 	.stamp-yellow > .cycle-stamp { background: var(--stamp-yellow); }
 	.stamp-green > .cycle-stamp { background: var(--stamp-green); }
-	.stamp-baby > .cycle-stamp { background: var(--stamp-white); box-shadow: inset 0 0 0 1.5px #ccc; }
+	.stamp-baby > .cycle-stamp { background: var(--stamp-white); }
 	.stamp-unknown > .cycle-stamp { background: repeating-linear-gradient(45deg, #d4e7fb 0 4px, #eef6fe 4px 8px); color: #3d62a0; font-weight: 700; }
 	.stamp-pending > .cycle-stamp { background: repeating-linear-gradient(45deg, #fdeeb0 0 4px, #fff8dc 4px 8px); }
 
@@ -145,5 +151,7 @@
 		.cycle-table { padding: 1rem 0.7rem; }
 		.cycle-row { grid-template-columns: 1.5rem 1.75rem 1fr auto; gap: 0.45rem; padding-right: 0.5rem; font-size: 0.9rem; }
 		.cycle-row time { font-size: 0.7rem; }
+		/* Room under the last row, so that the days still to fill in show; the table grows with every day added */
+		.cycle[data-ready] .cycle-rows { padding-bottom: 4.5rem; }
 	}
 }
